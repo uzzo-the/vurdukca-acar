@@ -138,12 +138,12 @@ dt{color:var(--ink);font-weight:400}dd{color:var(--soft)}
       <button class="quiet train">Antrenman</button>
       <button class="quiet mouse">Kamerasız dene</button>
     </div>
-    <p data-depth="-.05">Görüntü senin ekran kartında işlenir, bir yere yüklenmez. Takip ilk açılışta 110 MB indirir. Rakipler gücünü sana göre ayarlar. Sonuçların yalnız bu bilgisayarda durur.</p>
+    <p data-depth="-.05">Görüntü senin ekran kartında işlenir, bir yere yüklenmez. Takip ilk açılışta <span class="mb">110</span> MB indirir. Rakipler gücünü sana göre ayarlar. Sonuçların yalnız bu bilgisayarda durur.</p>
     <p id="kept"></p><button class="quiet" id="wipe" hidden>Kayıtlarımı sil</button>
   </div></section>
 </main>
 <p id="error" role="alert" hidden></p>
-<div id="wait" role="status" hidden>Takip iniyor. Yalnız ilk açılışta, 110 MB. Beklerken kamerasız deneyebilirsin.<div class="bar" aria-hidden="true"><i id="got"></i></div></div>
+<div id="wait" role="status" hidden>Takip iniyor. Yalnız ilk açılışta, <span class="mb">110</span> MB. Beklerken kamerasız deneyebilirsin.<div class="bar" aria-hidden="true"><i id="got"></i></div></div>
 
 <section id="live" hidden aria-label="Maç">
   <div class="who">Sen<div class="bar"><b id="myLag"></b><i id="myBar"></i></div><div class="bar air"><i id="myAir"></i></div><small>Nefes</small></div>
@@ -401,7 +401,7 @@ if (!THREE) { fail('Çizim motoru (three.js) indirilemedi. İnternet bağlantın
 $('error').hidden = true;
 const pen = (() => { try { return new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance', canvas, depth: false }); } catch (e) { fail('Tarayıcın WebGL 2 desteklemiyor. Güncel Chrome, Edge veya Firefox ile aç.'); throw e; } })(), gl = pen.getContext();
 pen.setClearColor(0, 0); pen.sortObjects = false;   // things are drawn in the order they were added
-const PHONE = innerWidth < 760, GRAINS = PHONE ? 34000 : 90000, DUST = PHONE ? 9000 : 26000;
+const PHONE = innerWidth < 760 || matchMedia('(pointer: coarse)').matches, GRAINS = PHONE ? 34000 : 90000, DUST = PHONE ? 9000 : 26000;
 
 const COMMON = `
 precision highp float; precision highp int; precision highp sampler2D;
@@ -596,8 +596,7 @@ precision highp float; in vec3 col; out vec4 o; void main(){ vec2 q = gl_PointCo
 const QUAD_VS = `
 out vec2 uv; void main(){ uv = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; gl_Position = vec4(uv * 2. - 1., 0., 1.); }`;
 const POST_FS = COMMON + `
-in vec2 uv; uniform sampler2D colorTex, dataTex, grainTex; uniform vec2 res, beadsRes; uniform float hurt, low, flash, dark, bead; uniform vec4 blow; out vec4 o;
-vec3 glow(sampler2D t, vec2 u, float a, float b){ vec3 s = vec3(0.); for (float l = a; l < b; l++) { vec2 h = exp2(l) * .6 / vec2(textureSize(t, 0)); s += textureLod(t, u + h, l).rgb + textureLod(t, u - h, l).rgb + textureLod(t, u + vec2(h.x, -h.y), l).rgb + textureLod(t, u + vec2(-h.x, h.y), l).rgb; } return s * .25; }
+in vec2 uv; uniform sampler2D colorTex, dataTex, grainTex, softTex; uniform vec2 res, beadsRes; uniform float hurt, low, flash, dark, bead; uniform vec4 blow; out vec4 o;
 void main(){
   vec2 u = uv, c = uv - .5; u = .5 + c * (1. - blow.w * .05 * (1. - dot(c, c) * 2.));                         // a blow you take squeezes the view
   u += vec2(sin(uv.y * 9. + time * 7.), cos(uv.x * 8. + time * 6.)) * .006 * hurt;
@@ -614,12 +613,18 @@ void main(){
   // Each cell is a small cut stone: flat table, four facets, dark gap.
   vec2 a = abs(f); float m = max(a.x, a.y), facet = a.x > a.y ? -sign(f.x) * .16 : sign(f.y) * .22;
   l *= mix(1., (m < .42 ? 1.12 : 1. + facet) * (1. - .55 * smoothstep(.72, 1., m)), bead * (A.a > .5 ? 1. : .8));
-  l += glow(colorTex, u, 2., 6.) * .055 + texture(grainTex, u).rgb + glow(grainTex, u, 2., 7.) * .16;
+  l += texture(softTex, u).rgb + texture(grainTex, u).rgb;
   float v = dot(c, c); l *= 1. - v * .75;
   l += vec3(.95, .25, .38) * smoothstep(.10, .6, v) * (hurt * .55 + low * (.35 + ${calm.matches ? '0.' : '.25'} * pow(.5 + .5 * cos(time * 8.7266), 3.))); l = mix(l, vec3(dot(l, vec3(.33))) * vec3(1., .82, .88), hurt * .55);
   l += flash * vec3(1., .9, .95) * exp(-length((u - blow.xy) * vec2(aspect, 1.)) * 3.);
   l = 1. - exp(-l * 1.35); o = vec4(l + (hash(gl_FragCoord.xy + time) - .5) / 255., 1.);
 }`;
+
+// The glow around everything bright, a quarter of the size. It is so soft that nobody sees the difference.
+const SOFT_FS = COMMON + `
+in vec2 uv; uniform sampler2D colorTex, grainTex; out vec4 o;
+vec3 glow(sampler2D t, vec2 u, float a, float b){ vec3 s = vec3(0.); for (float l = a; l < b; l++) { vec2 h = exp2(l) * .6 / vec2(textureSize(t, 0)); s += textureLod(t, u + h, l).rgb + textureLod(t, u - h, l).rgb + textureLod(t, u + vec2(h.x, -h.y), l).rgb + textureLod(t, u + vec2(-h.x, h.y), l).rgb; } return s * .25; }
+void main(){ o = vec4(glow(colorTex, uv, 2., 6.) * .055 + glow(grainTex, uv, 2., 7.) * .16, 1.); }`;
 
 // Smoke: slow threads of light folding over each other. Lives in the small picture, where it costs next to nothing.
 const SMOKE_FS = COMMON + `
@@ -638,9 +643,9 @@ function material(name, vertexShader, fragmentShader, kept = {}, more = {}) {
   return new THREE.RawShaderMaterial({ name, glslVersion: THREE.GLSL3, vertexShader, fragmentShader, uniforms, side: THREE.DoubleSide, ...more });
 }
 const flat = { depthTest: false, depthWrite: false }, addLight = { ...flat, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor };
-const eye3 = new THREE.PerspectiveCamera(64, 1, .03, 15), solids = new THREE.Scene(), lights = new THREE.Scene(), lens = new THREE.Scene(), STILL = new THREE.Matrix4();
+const eye3 = new THREE.PerspectiveCamera(64, 1, .03, 15), solids = new THREE.Scene(), lights = new THREE.Scene(), lens = new THREE.Scene(), haze = new THREE.Scene(), STILL = new THREE.Matrix4();
 const place = (scene, thing) => { thing.frustumCulled = false; scene.add(thing); return thing; };   // everything is in view, and nothing but the bones ever moves
-for (const s of [solids, lights, lens]) s.matrixWorldAutoUpdate = false;
+for (const s of [solids, lights, haze, lens]) s.matrixWorldAutoUpdate = false;
 const attr = (g, name, data, n, whole) => { const a = new THREE.BufferAttribute(data, n, !whole); if (whole) a.gpuType = THREE.IntType; g.setAttribute(name, a); };   // whole: whole numbers, not a share of 1
 const some = (g, n, from = 0) => { g.setDrawRange(from, n); return g; };
 function skinGeometry(m) {
@@ -700,14 +705,14 @@ const CARD = (s => /ANGLE \([^,]+, (.+?)(?: \(0x| Direct3D|,)/.exec(s)?.[1] || s
 let fine = 1;   // drops when the graphics card cannot draw and track at the same time
 let W = 0, H = 0, SW = 0, SH = 0, bw = 0, bh = 0;
 // sharp: colour and [normal, distance, which thing] of the small picture. bright: the loose light at full size. Both keep smaller copies of themselves for the glow.
-const target = more => new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, ...more }), sharp = target({ count: 2 }), bright = target({ depthBuffer: false });
+const target = more => new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, ...more }), sharp = target({ count: 2 }), bright = target({ depthBuffer: false }), soft = target({ depthBuffer: false, generateMipmaps: false, minFilter: THREE.LinearFilter });
 Object.assign(sharp.textures[1], { generateMipmaps: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
-place(lens, new THREE.Mesh(some(new THREE.BufferGeometry(), 3), material('lens', QUAD_VS, POST_FS, {}, flat)));
-put({ colorTex: sharp.textures[0], dataTex: sharp.textures[1], grainTex: bright.texture, halo: [0, 1.42, -.95], bead: 1 });
+place(lens, new THREE.Mesh(some(new THREE.BufferGeometry(), 3), material('lens', QUAD_VS, POST_FS, {}, flat))); place(haze, new THREE.Mesh(some(new THREE.BufferGeometry(), 3), material('soft', QUAD_VS, SOFT_FS, {}, flat)));
+put({ colorTex: sharp.textures[0], dataTex: sharp.textures[1], grainTex: bright.texture, softTex: soft.texture, halo: [0, 1.42, -.95], bead: 1 });
 function resize() {
   const d = min(devicePixelRatio || 1, 1.5) * fine, w = max(64, innerWidth * d | 0), h = max(64, innerHeight * d | 0); if (w === W && h === H) return;
   W = w; H = h; const cell = max(2, Math.round(d * 2.2)); bw = Math.ceil(w / cell); bh = Math.ceil(h / cell); SW = bw * cell; SH = bh * cell;   // whole pixels per bead, or the grid shimmers
-  pen.setSize(W, H, false); pen.setViewport(0, 0, SW, SH); sharp.setSize(bw, bh); bright.setSize(SW, SH);
+  pen.setSize(W, H, false); pen.setViewport(0, 0, SW, SH); sharp.setSize(bw, bh); bright.setSize(SW, SH); soft.setSize(SW >> 2, SH >> 2);
 }
 
 const SKINS = [   // four tones per rival, dark to light
@@ -740,7 +745,7 @@ function draw(hands, trails) {
     hurt: fx.hurt, low: me.hp < 30 && mode !== 'intro' ? 1 - me.hp / 30 : 0, flash: calm.matches ? 0 : fx.flash, blow: [...fx.flashAt, 0, calm.matches ? 0 : fx.blow] });
   bag3.visible = bag.on; foe3.visible = dust3.visible = !bag.on; hands.forEach((h, i) => { arms3.material[i].visible = h.show; arms3.material[i].uniforms.glow.value = hands.map(h => h.hot); });
   petals3.visible = petals > 0; petals3.geometry.instanceCount = petals; petalRows.clearUpdateRanges(); petalRows.addUpdateRange(0, petals * 12); petalRows.needsUpdate = petals > 0;
-  pen.setRenderTarget(sharp); pen.render(solids, eye3); pen.setRenderTarget(bright); pen.render(lights, eye3); pen.setRenderTarget(null); pen.render(lens, eye3);
+  pen.setRenderTarget(sharp); pen.render(solids, eye3); pen.setRenderTarget(bright); pen.render(lights, eye3); pen.setRenderTarget(soft); pen.render(haze, eye3); pen.setRenderTarget(null); pen.render(lens, eye3);
 }
 
 /* ---------- Plants ----------
@@ -849,7 +854,7 @@ const armMesh = (() => {
 const myBones = skeleton(own.J), armSkin = skinGeometry(armMesh); armMesh.parts.forEach(([n, at], i) => armSkin.addGroup(at / 2, n, i));   // at: in bytes, two to a number
 const arms3 = place(solids, skinned(armSkin, [0, 1].map(i => bodyMat('arm ' + i, { mine: 1, id: 8 + i * 2, gone: 0, blink: 0, pain: 0, glow: [0, 0], skinRamp: MY_SKIN })), myBones));
 solids.add(petals3);   // petals last, over the arms
-for (const s of [solids, lights, lens]) pen.compile(s, eye3);   // all shaders now, not at the first punch
+for (const s of [solids, lights, haze, lens]) pen.compile(s, eye3);   // all shaders now, not at the first punch
 
 /* ---------- You ---------- */
 const EYE = [0, 1.60, 1.20], REST = [[-.185, -.215, .42], [.185, -.215, .40]];   // the middle of the fist from the eye: right, up, forward
@@ -1157,6 +1162,7 @@ function hud() {
 /* ---------- Camera and tracking ----------
    takip.js, shared with eldiven.html, finds 133 points of your body, how near each spot is and the joints of your fingers. */
 const { GW, GH } = TAKIP;
+if (TAKIP.LIGHT) document.querySelectorAll('.mb').forEach(e => e.textContent = 19);
 const video = document.querySelector('#cam video'); let tracker, stream, lag = 0, rate = 0, lastLook = 0;
 const loadTracker = progress => TAKIP.load(['points', 'nearness', 'hand'], progress, (data, at) => {
   if (data.hands) return mode === 'camera' && seeFingers(data.hands, at);
@@ -1383,7 +1389,7 @@ async function startCamera() {
   startSound(); const mine = visit, gone = () => mine !== visit, label = t => { for (const [css, name] of [['.start', 'Kamerayla dövüş'], ['.train', 'Antrenman']]) document.querySelectorAll(css).forEach(b => { b.textContent = t && training === (css === '.train') ? t : name; b.disabled = !!t; }); }; $('error').hidden = true;
   try {
     label('İzin bekleniyor'); if (!navigator.mediaDevices) throw Error('insecure');
-    const video_ = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60, min: 24 } }, infrared = /infrared|kızılötesi|\bIR\b/i, open = (pick, form = video_) => navigator.mediaDevices.getUserMedia({ video: { ...form, ...pick } }).catch(e => { if (e.constraint !== 'frameRate' || form !== video_) throw e; return open(pick, { ...video_, frameRate: { ideal: 60 } }); });
+    const video_ = TAKIP.LIGHT ? { width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 30 } } : { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60, min: 24 } }, infrared = /infrared|kızılötesi|\bIR\b/i, open = (pick, form = video_) => navigator.mediaDevices.getUserMedia({ video: { ...form, ...pick } }).catch(e => { if (e.constraint !== 'frameRate' || form !== video_) throw e; return open(pick, { ...video_, frameRate: { ideal: 60 } }); });
     stream = await open({ facingMode: 'user' });
     if (infrared.test(stream.getVideoTracks()[0].label)) { const other = (await navigator.mediaDevices.enumerateDevices()).find(d => d.kind === 'videoinput' && !infrared.test(d.label)); if (other) { closeCamera(); stream = await open({ deviceId: { exact: other.deviceId } }); } }   // the face-login camera sees no colour
     if (gone()) return closeCamera(); const track = stream.getVideoTracks()[0]; track.onended = () => { setMode('intro'); fail('Kamera bağlantısı kesildi.'); };
@@ -1538,10 +1544,15 @@ function step(dt) {   // one step of the whole ring; also used by the self-check
   fx.hurt *= exp(-2.6 * dt); fx.flash *= exp(-11 * dt); fx.blow *= exp(-6 * dt); fx.halo *= exp(-3.5 * dt);
 }
 let prev = performance.now(), late = 0, moodIn = 0;
+const strain = { ms: 16, slow: 0, was: 0, before: 1, over: false };
+function keepUp(ms) {
+  if (ms > 250 || strain.over) return; strain.ms += (ms - strain.ms) * .05; if ((strain.slow = strain.ms > 22 ? strain.slow + ms : 0) < 2500) return; strain.slow = 0;
+  if (strain.was && strain.ms > strain.was * .92) { fine = strain.before; strain.over = true; } else if (fine > .5) { strain.was = strain.ms; strain.before = fine; fine *= .75; } else strain.over = true;
+}
 canvas.addEventListener('webglcontextlost', () => setTimeout(() => { if (gl.isContextLost()) fail('Ekran kartı çizimi bıraktı. Sayfayı yenile.'); }, 3000)); canvas.addEventListener('webglcontextrestored', () => $('error').hidden = true);
 function frameLoop(now) {
-  requestAnimationFrame(frameLoop); if ((mode === 'camera' || mode === 'intro' && abs(scrollY / innerHeight - scroll) < .002) && now - prev < 12) return;   // the tracker shares the graphics card: past 80 pictures a second, let it work
-  if (gl.isContextLost()) return prev = now; const dt = clamp((now - prev) / 1000, .001, 1 / 30); prev = now; if (mode === 'camera' && fine === 1 && (late = lag > 45 ? late + dt : 0) > 3) { fine = .66; log('görüntü.sadeleş()  # takip öncelikli'); }
+  requestAnimationFrame(frameLoop); if ((mode === 'camera' || PHONE || mode === 'intro' && abs(scrollY / innerHeight - scroll) < .002) && now - prev < 12) return;   // the tracker shares the graphics card: past 80 pictures a second, let it work
+  if (gl.isContextLost()) return prev = now; const dt = clamp((now - prev) / 1000, .001, 1 / 30); keepUp(now - prev); prev = now; if (mode === 'camera' && fine === 1 && (late = lag > 45 ? late + dt : 0) > 3) { fine = .66; log('görüntü.sadeleş()  # takip öncelikli'); }
   if (stream) countFilm(now); resize(); step(dt); draw(me.hands, trails); typeCode(dt); hud(); heart(dt); if ((moodIn -= dt) < 0) { moodIn = .3; mood(); }
 }
 

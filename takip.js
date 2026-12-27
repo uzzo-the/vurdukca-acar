@@ -2,9 +2,12 @@
 // The picture goes from the camera to the card and is shrunk there; only the answers come back.
 const TAKIP = (() => {
   const LITE = 'https://cdn.jsdelivr.net/npm/@litertjs/core@2.6.0/', HUB = 'https://huggingface.co/litert-community/', GW = 64, GH = 48;   // GW x GH: the nearness map
-  // points: 133 points of the body. nearness: how near each spot is. hand: Google's palm finder and its 21 points in space, two models in one file.
+  // Phones: two of these models take ten times too long there and freeze the picture. They get a small one of the same family, see light(). Safari on the iPhone manages the big ones.
+  const LIGHT = matchMedia('(pointer: coarse)').matches && !(/Apple/.test(navigator.vendor || '') && /Version\/.*Safari/.test(navigator.userAgent));
+  // points: 133 points of the body. small: the first 17 of them. nearness: how near each spot is. hand: Google's palm finder and its 21 points in space, two models in one file.
   const FILES = {
     points: [HUB + 'RTMW-m-WholeBody-LiteRT/resolve/6f5203e1719985be16e9ec8c1929968722d0b2ed/rtmw_fp16.tflite', 66.1e6],
+    small: [HUB + 'RTMPose-s-LiteRT/resolve/9a51727438c2630ce0f07eb436a0d5df5d23afcd/rtmpose_s_fp16.tflite', 11.2e6],
     nearness: [HUB + 'MiDaS-small/resolve/60029dd423757afaed8f7a38fb4042b105ca1f6e/midas_small_256_fp16.tflite', 33.5e6],
     hand: ['https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', 7.8e6] };
 
@@ -29,6 +32,7 @@ async function load(files) {
   const net = async (name, bytes, entryPoint, dims, wide, tall, constants = {}) => nets[name] = { dims, groups: [wide / 8, tall / 8], model: await L.loadAndCompile(bytes, { accelerator: 'webgpu' }), pipe: gpu.createComputePipeline({ layout: 'auto', compute: { module, entryPoint, constants } }),
     input: gpu.createBuffer({ size: 12 * wide * tall, usage: use.STORAGE | use.COPY_SRC | use.COPY_DST }), box: gpu.createBuffer({ size: 32, usage: use.UNIFORM | use.COPY_DST }) };
   if (files.points) await net('points', new Uint8Array(files.points), 'points', [1, 3, 256, 192], 192, 256);
+  if (files.small) await net('small', new Uint8Array(files.small), 'points', [1, 3, 256, 192], 192, 256);
   if (files.nearness) await net('nearness', new Uint8Array(files.nearness), 'nearness', [1, 256, 256, 3], 256, 256);
   if (files.hand) { await net('palm', new Uint8Array(files.hand, 52, 2339878), 'cut', [1, 192, 192, 3], 192, 192, { wide: 192 }); await net('hand', new Uint8Array(files.hand, 2339992, 5478949), 'cut', [1, 224, 224, 3], 224, 224, { wide: 224 }); }
 }
@@ -50,11 +54,15 @@ const read = async outs => { const poke = direct ? 0 : setInterval(() => gpu.que
   outs.flat().forEach(t => t.delete()); return v; };
 
 /* The body: 133 points and the map of nearness. */
-async function body(frame, tall) {
-  const k = Math.min(192, 256 / tall), [[a, b], [map]] = await read(await ask(frame, [nets.points, 96 - k / 2, 128 - k * tall / 2, k, k * tall], [nets.nearness, 0, 0, 256, 256]));
-  const [x, y] = a.length < b.length ? [a, b] : [b, a], P = new Float32Array(399), D = new Float32Array(GW * GH), rows = new Float32Array(GH);
+const fit = tall => { const k = Math.min(192, 256 / tall); return [k, 96 - k / 2, 128 - k * tall / 2, k, k * tall]; };
+function places([a, b], k) {   // the answers of a model as x, y, score of each of its points
+  const [x, y] = a.length < b.length ? [a, b] : [b, a], P = new Float32Array(399);
   const peak = (v, i, n) => { let q = i * n; for (let j = q, e = q + n; j < e; j++) if (v[j] > v[q]) q = j; const j = q - i * n, l = v[q - 1], r = v[q + 1], bend = l - 2 * v[q] + r; return [(j + (j && j < n - 1 && bend < 0 ? (l - r) / bend / 2 : 0)) / 2, v[q]]; };
-  for (let i = 0; i < 133; i++) { const [px, sx] = peak(x, i, 384), [py, sy] = peak(y, i, 512); P.set([(px - 96) / k, (128 - py) / k, Math.min(sx, sy)], i * 3); }
+  for (let i = 0; i < x.length / 384; i++) { const [px, sx] = peak(x, i, 384), [py, sy] = peak(y, i, 512); P.set([(px - 96) / k, (128 - py) / k, Math.min(sx, sy)], i * 3); }
+  return P;
+}
+async function body(frame, tall) {
+  const [k, ...box] = fit(tall), [ends, [map]] = await read(await ask(frame, [nets.points, ...box], [nets.nearness, 0, 0, 256, 256])), P = places(ends, k), D = new Float32Array(GW * GH), rows = new Float32Array(GH);
   for (let j = 0; j < 256; j++) { const row = j * GH >> 8; rows[row]++; for (let i = 0; i < 256; i++) D[row * GW + (i * GW >> 8)] += map[j * 256 + i]; } for (let i = 0; i < D.length; i++) D[i] /= rows[i / GW | 0] * 256 / GW;
   return { P, D };
 }
@@ -95,12 +103,31 @@ async function oneHand(frame, tall, at) {
 let turn = 0; const kept = [null, null];
 async function look(frame, at, late) {   // late: the card is behind the camera, so only one hand gets its fingers read this time
   const tall = tallOf(frame) / wideOf(frame);
+  if (nets.small) return light(frame, at, late, tall);
   if (!nets.points) { const hands = await oneHand(frame, tall, at); return at && postMessage({ hands, tall, at }); }
   const { P, D } = await body(frame, tall), squares = nets.hand && [91, 112].map(o => { let sure = 0; for (let k = o; k < o + 21; k++) sure += P[k*3+2] / 21; return sure > .25 || !at ? around(i => [P[(o + i) * 3] + .5, tall / 2 - P[(o + i) * 3 + 1]]) : null; });
   if (at) postMessage({ P, D, tall, at }, [P.buffer, D.buffer]);
   if (!squares) return; squares.forEach((s, i) => { const k = kept[i]; if (s && k && at - k.at < 120 && Math.hypot(s.x - k.x, s.y - k.y) < .3 * s.size && Math.abs(Math.log(s.size / k.size)) < .45) squares[i] = k; });
   if (late) squares[turn ^= 1] = null; const hands = await fingers(frame, tall, squares); hands.forEach((h, i) => { if (squares[i]) kept[i] = h && h.sure > .8 && h.right > .5 === !!i ? { ...around(place(h, tall)), at } : null; }); if (at) postMessage({ hands, tall, at });
 }
+/* Phones: the small model gives face, shoulders, elbows and wrists. The fingers come from the hand model, and how near a fist is from how large it looks. The answer has the same shape as body(). */
+const palmOf = v => { const q = [0, 5, 9, 13, 17].map(k => [v[k*3], v[k*3+1]]), c = [0, 1].map(d => q.reduce((s, a) => s + a[d], 0) / 5); return Math.sqrt(q.reduce((s, a) => s + (a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2, 0) / 5); };
+const last = [null, null];   // the fingers of each hand as last read, measured from the wrist
+async function light(frame, at, late, tall) {
+  const [k, ...box] = fit(tall), [ends] = await read(await ask(frame, [nets.small, ...box])), P = places(ends, k), p = i => [P[i*3], P[i*3+1]], eyes = [0, 1].map(d => (p(1)[d] + p(2)[d]) / 2), mouth = eyes.map((v, d) => v + (p(0)[d] - v) * 1.6);
+  for (const i of [71, 77]) P.set([...mouth, P[2]], i * 3); const m = Math.max(Math.hypot(P[3] - P[6], P[4] - P[7]) / .063, Math.hypot(eyes[0] - mouth[0], eyes[1] - mouth[1]) / .067, .1);   // m: picture widths per metre at the face
+  const guess = [0, 1].map(i => { const W = p(9 + i), E = p(7 + i), l = Math.hypot(W[0] - E[0], W[1] - E[1]) || 1, u = Math.min(.3, .09 * m / l); return [W[0] + (W[0] - E[0]) * u, W[1] + (W[1] - E[1]) * u]; });   // where the hand of that arm must be
+  const squares = guess.map((g, i) => { const f = kept[i]; if (f && at - f.at < 250 && Math.hypot(f.x - .5 - g[0], tall / 2 - f.y - g[1]) < .8 * f.size) return f; const W = p(9 + i); return P[(9 + i) * 3 + 2] > .25 || !at ? { x: g[0] + .5, y: tall / 2 - g[1], size: .34 * m, turn: Math.atan2(g[0] - W[0], g[1] - W[1]) } : null; });
+  if (late) squares[turn ^= 1] = null; const hands = await fingers(frame, tall, squares), D = new Float32Array(GW * GH), fill = (x, y, r, v) => { for (let j = Math.max(0, (.5 - (y + r) / tall) * GH | 0); j <= Math.min(GH - 1, (.5 - (y - r) / tall) * GH | 0); j++) for (let c = Math.max(0, (x - r + .5) * GW | 0); c <= Math.min(GW - 1, (x + r + .5) * GW | 0); c++) D[j * GW + c] = v; };
+  fill(...eyes, .1 * m, 1); fill(...[0, 1].map(d => (P[15 + d] + P[18 + d]) / 2), .16 * m, 1);
+  [0, 1].forEach(i => { const h = hands[i], W = p(9 + i); if (squares[i]) kept[i] = h && h.right > .5 === !!i ? { ...around(place(h, tall)), at } : null;
+    if (h && h.right > .5 === !!i) last[i] = { at, off: h.lm.map((v, q) => q % 3 < 2 ? v - W[q % 3] : v), sure: h.sure, near: palmOf(h.lm) / Math.max(palmOf(h.world), .01) / m }; else if (last[i] && at - last[i].at > 300) last[i] = null;
+    const l = last[i], own = Math.min(1, P[(9 + i) * 3 + 2]); for (let q = 0; q < 21; q++) P.set(l ? [l.off[q*3] + W[0], l.off[q*3+1] + W[1], SURE * l.sure] : [guess[i][0] + ((q % 5) - 2) * .015 * m, guess[i][1] + ((q >> 2) - 2) * .015 * m, .5 * own], (91 + 21 * i + q) * 3);
+    let x = 0, y = 0; for (let q = 0; q < 21; q++) { x += P[(91 + 21 * i + q) * 3] / 21; y += P[(91 + 21 * i + q) * 3 + 1] / 21; } fill(x, y, .05, 1 + Math.max(-.5, ((l?.near ?? 1) - 1) * DEEP)); });
+  if (!at) return; postMessage({ P, D, tall, at }, [P.buffer, D.buffer]); postMessage({ hands, tall, at });
+}
+const SURE = .8, DEEP = .15;   // how sure the big model is of a hand it sees, and how strongly its map shows a near one
+
 onmessage = async ({ data }) => {
   try {
     if (data.files) { await load(data.files); const c = new OffscreenCanvas(64, 48); c.getContext('2d'); const f = direct ? new VideoFrame(c, { timestamp: 0 }) : await createImageBitmap(c); await look(f, 0); if (!nets.points) await fingers(f, .75, [{ x: .5, y: .4, size: .5, turn: 0 }]); f.close(); return postMessage({ ready: true }); }   // the first run builds the programs; get it over with
@@ -120,6 +147,7 @@ onmessage = async ({ data }) => {
   // names: the models to use. onLook(answer, at) gets every look, onLost() is called if the card gives up later. Gives back watch(camera track).
   async function load(names, progress, onLook, onLost) {
     if (!navigator.gpu || !await navigator.gpu.requestAdapter()) throw Error('webgpu');
+    if (LIGHT && names.includes('points')) names = ['small', 'hand'];
     const files = await fetchModels(names, progress); progress(1); const worker = new Worker(URL.createObjectURL(new Blob([WORKER], { type: 'text/javascript' }))); let ready = false;
     const direct = !!globalThis.MediaStreamTrackProcessor; let film = null, busy = false, late = false;
     // Without a stream of frames (Firefox, Safari): copies from a hidden film, the newest one whenever the worker is free.
@@ -158,5 +186,5 @@ onmessage = async ({ data }) => {
   function glide(x, v, to, speed, dt, rate = 65) {
     const fade = exp(-rate * dt); for (let k = 0; k < x.length; k++) { const e = x[k] - to[k] + speed[k] * dt, d = v[k] - speed[k], c = d + rate * e; x[k] = to[k] + (e + c * dt) * fade; v[k] = speed[k] + (d - rate * c * dt) * fade; }
   }
-  return { load, GW, GH, follow, ahead, glide };
+  return { load, LIGHT, GW, GH, follow, ahead, glide };
 })();
