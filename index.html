@@ -161,6 +161,7 @@ dt{color:var(--ink);font-weight:400}dd{color:var(--soft)}
 </section>
 
 <script src="boksor.js"></script>
+<script src="kisiler.js"></script>
 <script src="yumruk.js"></script>
 <script src="takip.js"></script>
 <script type="module">
@@ -752,14 +753,14 @@ function paintFace({ name, lines: L, mark: M }) {
   const w = 256, h = 368, c = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true }), S = w / .16, at = ([x, y]) => [(x + .08) * S, (1.75 - y) * S], data = new Uint8Array(w * h * 4);
   const path = p => { c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](...at(q))); }, fill = (p, a = 1) => { c.globalAlpha = a; path(p); c.closePath(); c.fill(); }, line = (p, wide, a = 1) => { c.globalAlpha = a; c.lineWidth = wide * S; path(p); c.stroke(); };
   const bend = (a, b, d) => Array.from({ length: 13 }, (_, i) => { const t = i / 12; return [(1-t)*(1-t)*a[0] + 2*t*(1-t)*b[0] + t*t*d[0], (1-t)*(1-t)*a[1] + 2*t*(1-t)*b[1] + t*t*d[1]]; }), spot = (x, y, r, a) => { const [u, v] = at([x, y]), g = c.createRadialGradient(u, v, 0, u, v, r * S); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; };
-  const man = false, brow = .0012, lipTop = M.lipTop, low = M.lipLow, chin = M.chin, R = M.right, E = M.left;
+  const man = name === 'Türker' || name === 'Çağrı', brow = { Ela: .0012, Nilü: .0016, İromirro: .0006, Türker: .0034, Çağrı: .0030 }[name], lipTop = M.lipTop, low = M.lipLow, chin = M.chin, R = M.right, E = M.left;
   const layers = [() => {   // brows and the line of the lashes
     for (const side of ['sag', 'sol']) { const p = [...L[side + 'Ust'], ...[...L[side + 'Alt']].reverse()]; fill(p); line([...p, p[0]], brow); const e = L[side + 'Goz'], lid = e.slice(0, 9); line(lid, man ? .0016 : .0026, man ? .75 : 1); line(e.slice(9).concat([e[0]]), .0012, man ? .25 : .45);
       if (!man) { const out = e[0], s = Math.sign(out[0]); line([e[2], out, [out[0] + s * .0045, out[1] + .0035]], .0018); } }
   }, () => { c.globalAlpha = man ? .55 : .92; path(L.dudakDis); c.closePath(); path(L.dudakDis); c.closePath(); c.fill(); }, () => {   // moustache, chin beard, stubble
-    if (!man) return; const thick = false ? 1 : .8, y = lipTop[1];
+    if (!man) return; const thick = name === 'Türker' ? 1 : .8, y = lipTop[1];
     for (const [q, s] of [[R, -1], [E, 1]]) { line(bend([s * .0045, y + .0055], [s * .016, y + .0085], [q[0] + s * .002, q[1] + .003]), .0055 * thick, .85); line(bend([s * .010, y + .0050], [s * .020, y + .0055], [q[0] + s * .004, q[1] - .002]), .0035 * thick, .8); }
-    if (false) { const a = [R[0] - .004, chin[1] + .024], b = [E[0] + .004, chin[1] + .024]; for (const [k, wide, o] of [[0, .013, .95], [.006, .010, .75]]) line(bend([a[0] + k, a[1] + k], [0, chin[1] - .001 + k], [b[0] - k, b[1] + k]), wide, o); line([[0, low[1] - .004], [0, low[1] - .010]], .008, .55); for (const s of [-1, 1]) line(bend([s * .034, chin[1] + .022], [s * .048, chin[1] + .034], [s * .058, chin[1] + .060]), .006, .45); }
+    if (name === 'Türker') { const a = [R[0] - .004, chin[1] + .024], b = [E[0] + .004, chin[1] + .024]; for (const [k, wide, o] of [[0, .013, .95], [.006, .010, .75]]) line(bend([a[0] + k, a[1] + k], [0, chin[1] - .001 + k], [b[0] - k, b[1] + k]), wide, o); line([[0, low[1] - .004], [0, low[1] - .010]], .008, .55); for (const s of [-1, 1]) line(bend([s * .034, chin[1] + .022], [s * .048, chin[1] + .034], [s * .058, chin[1] + .060]), .006, .45); }
     else { line(bend([-.017, chin[1] + .019], [0, chin[1] + .008], [.017, chin[1] + .019]), .013, .95); line([[0, low[1] - .004], [0, low[1] - .008]], .007, .45); }
   }, () => { for (const s of [-1, 1]) { spot(s * .043, M.nose[1] + .004, .022, man ? .28 : .55); if (!man) spot(s * L.solUst[2][0], (L.solUst[2][1] + L.solGoz[4][1]) / 2, .012, .5); } spot(0, M.nose[1] + .006, .012, .3); }];
   layers.forEach((draw, k) => { c.clearRect(0, 0, w, h); c.fillStyle = c.strokeStyle = '#fff'; c.lineCap = c.lineJoin = 'round'; draw(); const got = c.getImageData(0, 0, w, h).data; for (let i = 0; i < w * h; i++) data[i*4+k] = got[i*4+3]; });
