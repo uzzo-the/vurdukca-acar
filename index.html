@@ -95,7 +95,7 @@ dt{color:var(--ink);font-weight:400}dd{color:var(--soft)}
   h1{letter-spacing:.14em;margin-right:-.14em}
   #live{gap:0 .6rem}.who{font-size:.85rem;letter-spacing:.12em}#say span,#call{font-size:1.25rem}#after button{font-size:1.05rem}
   #code{grid-column:1/-1;height:5em}#side{grid-column:1/-1;width:100%;display:flex;align-items:end;justify-content:space-between}
-  #cam{width:112px}#live.setup #say{margin-right:0}#live.setup #cam{position:relative;top:0;right:0;width:62vw}#side{flex-wrap:wrap}#call{width:100%}#side button{font-size:.7rem;letter-spacing:.1em}
+  #cam{width:112px}#live.setup #say{margin-right:0}#live.setup #cam{position:relative;top:0;right:0;width:min(30vw,8rem)}#side{flex-wrap:wrap}#call{width:100%}#side button{font-size:.7rem;letter-spacing:.1em}
 }
 </style>
 </head>
@@ -162,6 +162,7 @@ dt{color:var(--ink);font-weight:400}dd{color:var(--soft)}
 
 <script src="boksor.js"></script>
 <script src="kisiler.js"></script>
+<script src="sporcular.js"></script>
 <script src="yumruk.js"></script>
 <script src="takip.js"></script>
 <script type="module">
@@ -209,7 +210,7 @@ const loadBoxer = from => {
   for (const k of ['blink', 'pain']) if (m[k].length < m.verts * 3) { const whole = new Int8Array(m.verts * 3); whole.set(m[k]); m[k] = whole; }   // clothes and hair do not blink
   from.data = ''; return m;
 };
-const PEOPLE = globalThis.KISILER || [], plain = loadBoxer(BOXER), J = plain.joints.map(j => [...j]);   // J: the bones of whoever stands there now, see wear()
+const PEOPLE = globalThis.KISILER ? [...KISILER, ...globalThis.SPORCULAR || []] : [], plain = loadBoxer(BOXER), J = plain.joints.map(j => [...j]);   // J: the bones of whoever stands there now, see wear()
 let body = plain; const BONES = J.length, POS = 2 / 32767;
 const [PELVIS, SPINE_A, SPINE_B, CHEST, NECK, HEAD, JAW, CLAV, , ARM, , ELBOW, , WRIST, , THIGH, , SHIN, , FOOT, , ROLL, , FINGERS] = Array(24).keys();   // left side; right side is + 1. ROLL: the half of the forearm that turns with the hand. FINGERS: 15 to a hand, three each, thumb first
 const PARENT = [-1, 0, 1, 2, 3, 4, 5, 3, 3, 7, 8, 9, 10, 11, 12, 0, 0, 15, 16, 17, 18, 11, 12, ...Array.from({ length: 30 }, (_, b) => b % 3 ? FINGERS + b - 1 : WRIST + (b / 15 | 0))];
@@ -272,9 +273,9 @@ const mixPose = (a, b, t) => t <= 0 ? a : t >= 1 ? b : {
 /* ---------- Rivals ---------- */
 const RIVALS = [
   { name: 'Gelincik', hp: 160, tempo: 1.7, wind: .5, power: .6, slip: .12, grit: .15, tint: 0 },
-  { name: 'Nilüfer', hp: 215, tempo: 1.35, wind: .43, power: .74, slip: .28, grit: .4, tint: 1 },
-  { name: 'Zakkum', hp: 230, tempo: 1.6, wind: .41, power: .8, slip: .36, grit: .5, tint: 2 },
-  ...PEOPLE.map((p, i) => ({ name: p.name, person: i, tint: 3 + i, ...[{ hp: 175, tempo: 1.45, wind: .47, power: .65, slip: .24, grit: .25 }, { hp: 185, tempo: 1.9, wind: .47, power: .6, slip: .26, grit: .3 }, { hp: 200, tempo: 1.3, wind: .45, power: .7, slip: .28, grit: .35 }, { hp: 305, tempo: 1.25, wind: .38, power: 1.15, slip: .38, grit: .65 }, { hp: 330, tempo: 1.15, wind: .36, power: 1.25, slip: .42, grit: .75 }][i] }))];   // slip: how often he reads a punch he has not seen before; grit: how often he hits back through one
+  { name: 'Zakkum', hp: 230, tempo: 1.6, wind: .41, power: .8, slip: .36, grit: .5, tint: 1 },
+  ...PEOPLE.map((p, i) => ({ name: p.name, person: i, tint: 2 + i, ...[{ hp: 175, tempo: 1.45, wind: .47, power: .65, slip: .24, grit: .25 }, { hp: 255, tempo: 1.65, wind: .44, power: .86, slip: .32, grit: .4 }, { hp: 200, tempo: 1.3, wind: .45, power: .7, slip: .28, grit: .35 }, { hp: 305, tempo: 1.25, wind: .38, power: 1.15, slip: .38, grit: .65 }, { hp: 330, tempo: 1.15, wind: .36, power: 1.25, slip: .42, grit: .75 },
+    { hp: 245, tempo: 1.4, wind: .40, power: .84, slip: .34, grit: .5 }, { hp: 215, tempo: 1.45, wind: .43, power: .74, slip: .30, grit: .4 }, { hp: 235, tempo: 1.4, wind: .42, power: .82, slip: .36, grit: .45 }, { hp: 195, tempo: 1.4, wind: .45, power: .68, slip: .30, grit: .35 }][i] }))];   // slip: how often he reads a punch he has not seen before; grit: how often he hits back through one
 const COMBOS = [['Ld'], ['Ld', 'Rd'], ['Ld', 'Ld', 'Rd'], ['Lk'], ['Rd', 'Lk'], ['Ra'], ['Lk', 'Ra'], ['Rg', 'Lk'], ['Ld', 'Rk']];   // hand + d straight, k hook, a uppercut, g body
 const BOOK = { face: [['Rd'], ['Ld', 'Rd'], ['Rk', 'Lk']], body: [['Rg'], ['Lg', 'Rg'], ['Rg', 'Lk']], wild: [['Rk', 'Lk', 'Rk'], ['Ld', 'Rk', 'La'], ['Lk', 'Ra', 'Lk']] };   // against a dropped guard, against one that never comes down, and in anger
 const NAMES = { d: 'direkt', k: 'kroşe', a: 'aparkat', g: 'gövde', t: 'tokat' };
@@ -291,9 +292,6 @@ const STYLES = [
   // straight boxer: upright, springy, only the straight way. Lets the right hand sink after using it
   { turn: .50, hop: [3.4, .024], press: 'away', combos: [['Ld'], ['Ld', 'Ld'], ['Ld', 'Rd'], ['Ld', 'Rd'], ['Rd']], book: { body: [['Lg'], ['Lg', 'Rd']], wild: [['Rd', 'Ld', 'Rd']] }, belly: f => { f.tz = -.2; },
     done: (f, a) => { if (a.hand && a.kind === 'd') { later(f, .9, { open: .8 }); tell(f, 'rakip.sağ_el_indi()  # şimdi vur'); } }, tip: 'Sağ direktten sonra eli aşağıda kalıyor.' },
-  // rhythm: swings from side to side and strikes from the end of the swing, always with the hand of that side
-  { turn: .36, hop: [2.4, .010], sway: [1.9, .045], weave: [1.9, .42], press: 'roll', combos: [['Ld', 'Rk'], ['Lk'], ['Lk', 'Rk'], ['Ld', 'Rd'], ['Lk', 'Ra'], ['Lg', 'Rk']], belly: f => { f.guardTo = 0; f.snap = .4; },
-    before: f => { if (!f.combo.first) return; if (abs(swayOf(f)) < .8) return true; if (f.combo[0][0] !== (swayOf(f) > 0 ? 'L' : 'R')) f.combo = Object.assign(f.combo.map(other), { first: true }); }, tip: 'Hangi yana salınırsa o eliyle başlıyor.' },
   // heavy hitter: wide, slow, hooks and uppercuts. Sinks before every uppercut
   { turn: .34, crouch: .02, hop: [2.1, .010], sway: [1.2, .03], hold: [[.03, -.03, .02], [.05, -.02, .02]], press: 'trade', combos: [['Rk'], ['Lk', 'Rk'], ['Ra'], ['Ld', 'Ra'], ['Lk', 'Ra'], ['Rk', 'Lk', 'Ra'], ['Ld', 'Rk']], gut: .6,
     before: f => { if (f.combo[0][1] !== 'a' || f.sunk) return f.sunk = false; Object.assign(f, { sunk: true, duckT: .5, wait: .34 }); tell(f, 'rakip.çöktü()  # aparkat geliyor'); return true; }, tip: 'Çöktüğünde aparkat geliyor, gardını kapat.' },
@@ -312,7 +310,11 @@ const STYLES = [
   // pressure fighter: low, square, always coming, head never still, long rows. Has to breathe after each long one
   { turn: .30, lean: .05, crouch: .03, hop: [3.9, .012], sway: [2.2, .03], weave: [2.6, .20], hold: [[-.005, .01, .02], [-.005, .01, .02]], home: .05, press: 'shell', temper: .6, combos: [['Ld', 'Rd', 'Lk'], ['Ld', 'Rd', 'Lk', 'Rk'], ['Lg', 'Lk'], ['Ld', 'Ld', 'Rd'], ['Rg', 'Lk', 'Ra'], ['Lf', 'Rk', 'Lk'], ['Ld', 'Rd']], gut: .6,
     done: (f, a) => { if (!f.combo.length && !a.missed && a.count > 2) { later(f, 1.25, { open: 1, puff: 1 }); tell(f, 'rakip.nefeslen()  # gardı indi, vur'); } }, tip: 'Üçlü seriden sonra nefesleniyor, gardı iniyor.' },
+  // rhythm: swings from side to side and strikes from the end of the swing, always with the hand of that side
+  { turn: .36, hop: [2.4, .010], sway: [1.9, .045], weave: [1.9, .42], press: 'roll', combos: [['Ld', 'Rk'], ['Lk'], ['Lk', 'Rk'], ['Ld', 'Rd'], ['Lk', 'Ra'], ['Lg', 'Rk']], belly: f => { f.guardTo = 0; f.snap = .4; },
+    before: f => { if (!f.combo.first) return; if (abs(swayOf(f)) < .8) return true; if (f.combo[0][0] !== (swayOf(f) > 0 ? 'L' : 'R')) f.combo = Object.assign(f.combo.map(other), { first: true }); }, tip: 'Hangi yana salınırsa o eliyle başlıyor.' },
 ].map(s => ({ lean: 0, crouch: 0, sway: [1.55, .025], weave: [1, 0], hold: [[0, 0, 0], [0, 0, 0]], home: 0, temper: 1, gut: 1, answer: [['Rd'], ['Lk'], ['Ld']], ...s, book: { ...BOOK, ...s.book } }));
+STYLES.splice(7, 0, { ...STYLES[1], turn: .38, home: .02 }, { ...STYLES[0], turn: .46, hop: [3.0, .020] }, { ...STYLES[4], turn: .40, sway: [1.5, .04] });   // the athletes box like a rival you know, with a stance of their own
 const other = c => (c[0] === 'L' ? 'R' : 'L') + c[1], rows = (f, plan) => { const row = [...pick(f.style.book[plan] || f.style.combos)]; if (f.tired > .5) row.length = min(row.length, 2); return f.side < 0 ? row.map(other) : row; };   // too tired for long ones
 const guardAt = (f, i) => { const s = i ? -1 : 1, k = (1 + f.turned) / 2, hold = mix3(f.style.hold[1], f.style.hold[0], (1 + s * f.turned) / 2); return GUARD[i].map((p, n) => { const [x, y, z] = GUARD[1 - i][n]; return add(mix3([-x, y, z], p, k), [s * hold[0], hold[1], hold[2]], n < 2 ? 1 : 0); }); };
 const footHome = (f, i) => { const s = i ? -1 : 1, front = s * f.turned; return [f.x * .9 + s * (.16 - .01 * front), .0875 - .0125 * front + max(0, sin(clock * f.style.hop[0])) * .012 * max(0, front), f.z + front * (front > 0 ? .2 : .23)]; };
@@ -332,7 +334,7 @@ const SHOWS = {   // s: side of the hand (1 left), i: 0 left. p from where he st
   clap: (s, t) => ({ p: [s * (.050 + .075 * abs(sin(t * 5.5))), 1.20, .37], z: [-s * .10, .75, .65], y: [s, .1, .1], pole: [s, -.7, 0], soft: 1 }), thanks: (s, t) => ({ p: [s * .075, 1.24, .35], z: [-s * .75, .5, .45], y: [s * .4, .3, .9], pole: [s, -.6, 0], soft: s > 0 ? .9 : 0, lean: .16 + .10 * sin(t * 1.3) }),
   wave: (s, t, i) => i ? { p: [-.36 + .07 * sin(t * 6), 1.74, .16], z: [.25 * sin(t * 6), 1, .1], y: [0, .1, -1], pole: [-1, -.6, 0], soft: 1 } : SHOWS.hang(s, t, i), pump: (s, t, i) => ({ p: [s * .27, 1.42 + .05 * abs(sin(t * 4.5)), .24], z: [-s * .1, 1, .05], y: [s * .2, 0, 1], pole: [s * .6, -1, 0] }),
   call: (s, t, i, f) => s * f.side > 0 ? { p: [s * .15, 1.28, .42], z: [0, .12 + .25 * sin(t * 7), 1], y: [0, -1, .1], pole: [s * .5, -1, 0], soft: .75 + .25 * sin(t * 7) } : { p: add(guardAt(f, i)[1], [s * .05, -.14, 0]), z: [-s * .22, .9, .34], pole: [s * .55, -1, -.15] } };
-[['hang', 'up'], ['roll', 'thanks'], ['hang', 'one'], ['roll', 'wave'], ['ready', 'clap'], ['wide', 'wide'], ['ready', 'thanks'], ['hang', 'pump']].forEach(([rest, win], i) => Object.assign(STYLES[i], { rest, win }));
+[['hang', 'up'], ['hang', 'one'], ['roll', 'wave'], ['ready', 'clap'], ['wide', 'wide'], ['ready', 'thanks'], ['hang', 'pump'], ['hang', 'up'], ['ready', 'one'], ['wide', 'wave'], ['roll', 'thanks']].forEach(([rest, win], i) => Object.assign(STYLES[i], { rest, win }));
 function foePose(f) {
   const t = clock, st = f.style, loose = f.daze, hop = abs(sin(t * st.hop[0])) * st.hop[1] * (1 - loose) * (1 - .6 * f.tired), wob = loose * .09;
   const s2 = i => i ? -1 : 1, breath = sin(f.lung) * (.010 + .035 * f.tired + .03 * (f.puff || 0)); let heel = 0, shift = 0, twist = 0, lean = st.lean + f.bow * .4 + f.tired * .07 - f.back * .34 + f.duck * .3, dip = st.crouch + f.bow * .06 + f.duck * .2;
@@ -454,20 +456,21 @@ vec3 stuff(int kind, vec3 r, vec3 N, vec3 v, float c, vec4 up, inout float ident
   ident += float(kind) * .031; return dyed(d, beads(l));
 }`;
 const BODY_VS = COMMON + SKINNING + `
-uniform float rigid, mine, hot; uniform vec2 glow; uniform vec3 hairSway; uniform vec4 gq; uniform vec3 gp; out vec3 n, at, rest; out float cav, ez, heat; flat out int kind;   // glow: how hot each fist is
+uniform float rigid, mine, hot; uniform vec2 glow; uniform vec3 hairSway; uniform vec4 gq; uniform vec3 gp; in vec2 uv; out vec2 on; out vec3 n, at, rest; out float cav, ez, heat; flat out int kind;   // glow: how hot each fist is
 void main(){
-  vec3 p = position * 2.; n = normal; rest = p; cav = cavIn; kind = int(kindIn); heat = hot;
+  vec3 p = position * 2.; n = normal; rest = p; on = uv; cav = cavIn; kind = int(kindIn); heat = hot;
   if (rigid > .5) { n = qr(gq, n); p = gp + qr(gq, p);
     for (int i = 0; i < 4; i++) { vec3 d = p - dent[i].xyz; p += dentDir[i] * exp(-dot(d, d) * 260.) * dent[i].w * .5; } }
   else { if (mine > .5) rest = blinkIn; skin(p, n); heat = 0.; for (int i = 0; i < 4; i++) { int b = int(skinIndex[i]); heat += skinWeight[i] * (b == ${WRIST} || b >= ${FINGERS} && b < ${FINGERS + 15} ? glow.x : b == ${WRIST + 1} || b >= ${FINGERS + 15} ? glow.y : b == ${ROLL} ? glow.x * .4 : b == ${ROLL + 1} ? glow.y * .4 : 0.); } if (kind == 16) p += hairSway * pow(clamp((1.62 - rest.y) / .45, 0., 1.), 1.5); }
   at = p; vec3 e = eyeSpace(p); ez = -e.z; gl_Position = clip(e);
 }`;
 const BODY_FS = COMMON + SHADE + STUFF + `
-in vec3 n, at, rest; in float cav, ez, heat; flat in int kind; uniform float id, gone, person; uniform vec3 eyeAt, iris, lip, ink, gaze; uniform vec4 upArm; uniform sampler2D paint;   // paint: brows, lips, beard and blush, drawn when the rival is put on
+in vec2 on; in vec3 n, at, rest; in float cav, ez, heat; flat in int kind; uniform sampler2D photo; uniform float id, gone, person; uniform vec3 eyeAt, iris, lip, ink, gaze; uniform vec4 upArm; uniform sampler2D paint;   // paint: brows, lips, beard and blush, drawn when the rival is put on
 void main(){
   vec3 N = normalize(n), v = normalize(cameraPosition - at); float l, c = cav; vec3 r = rest, o; float ident = id;
   float melt = noise(r.xy * 26. + r.z * 19.) * .7 + hash(floor(r.xy * 260.)) * .3; if (melt < gone) discard;
-  if (kind == 0 && person > .5) {   // bare skin of a person
+  if (kind == 40) { vec4 t = texture(photo, on); if (t.a < .5) discard; l = min(light(N, v, .22), 1.) * .84 + .20; o = dyed(t.rgb, beads(l)); }   // a ready-made athlete: the colours come from his picture
+  else if (kind == 0 && person > .5) {   // bare skin of a person
     float fine = noise(vec2(r.x * 210. + r.z * 160., r.y * 190.)) - .5; l = min(light(N, v, .20), 1.) * .84 * (1. + c * .7) + .20 + fine * .04; vec2 q = vec2(abs(r.x) - eyeAt.x, r.y - eyeAt.y);
     vec4 m = r.z > .045 ? texture(paint, vec2((r.x + .08) / .16, (1.75 - r.y) / .23)) : vec4(0.); if (r.z > .07) l -= .07 * exp(-dot(q, q) * 2600.);
     o = tone(skinRamp[0], skinRamp[1], skinRamp[2], skinRamp[3], beads(l)); o = mix(o, o * vec3(1.06, .74, .74), m.a); o = mix(o, dyed(lip, beads(l * .92)), m.g);
@@ -642,7 +645,7 @@ const attr = (g, name, data, n, whole) => { const a = new THREE.BufferAttribute(
 const some = (g, n, from = 0) => { g.setDrawRange(from, n); return g; };
 function skinGeometry(m) {
   const g = new THREE.BufferGeometry(); if (m.index) g.setIndex(new THREE.BufferAttribute(m.index, 1));
-  attr(g, 'position', m.pos, 3); attr(g, 'normal', m.nrm, 3); attr(g, 'skinIndex', m.j, 4, true); attr(g, 'skinWeight', m.w, 4); attr(g, 'cavIn', m.cav, 1); attr(g, 'blinkIn', m.blink, 3); attr(g, 'painIn', m.pain, 3); attr(g, 'kindIn', m.kind, 1, true); return g;
+  attr(g, 'position', m.pos, 3); attr(g, 'normal', m.nrm, 3); attr(g, 'skinIndex', m.j, 4, true); attr(g, 'skinWeight', m.w, 4); attr(g, 'cavIn', m.cav, 1); attr(g, 'blinkIn', m.blink, 3); attr(g, 'painIn', m.pain, 3); attr(g, 'kindIn', m.kind, 1, true); if (m.uv) attr(g, 'uv', m.uv, 2); return g;
 }
 // The game works out where every bone is; three.js gets the finished places and bends the skin with them.
 const skeleton = J => { const s = new THREE.Skeleton(J.map(() => new THREE.Bone()), J.map(j => new THREE.Matrix4().makeTranslation(-j[0], -j[1], -j[2]))); s.computeBoneTexture(); return s; };
@@ -708,17 +711,18 @@ function resize() {
 }
 
 const SKINS = [   // four tones per rival, dark to light
-  [.035,.02,.12, .17,.12,.62, .50,.42,1.0, .95,.90,1.05], [.01,.05,.08, .04,.27,.42, .22,.68,.80, .85,1.0,1.0], [.09,.01,.03, .50,.06,.16, .95,.30,.36, 1.05,.88,.80]], MY_SKIN = [.05,.02,.04, .30,.14,.20, .80,.52,.58, 1.,.9,.9];
+  [.035,.02,.12, .17,.12,.62, .50,.42,1.0, .95,.90,1.05], [.09,.01,.03, .50,.06,.16, .95,.30,.36, 1.05,.88,.80]], MY_SKIN = [.05,.02,.04, .30,.14,.20, .80,.52,.58, 1.,.9,.9];
 // How each rival is coloured: skin, the light around them (aura), the smoke, eyes, lips and what they wear.
 const rgb = hex => [hex >> 16 & 255, hex >> 8 & 255, hex & 255].map(v => v / 255), NONE = Array(48).fill(.5);
 const worn = (skin, aura, smoke, lip, ink, wear) => { const c = rgb(skin), dye = Array(16).fill(rgb(0x808080)); for (const k in wear) dye[k - 16] = rgb(wear[k]); return { skin: [...c.map((v, a) => v * [.16, .10, .12][a]), ...c.map((v, a) => v * [.60, .47, .46][a]), ...c, ...c.map(v => min(1.06, v * 1.10 + .12))], aura, smoke, iris: [.20, .10, .05], lip: rgb(lip), ink: rgb(ink), dye: dye.flat() }; };
-const LOOKS = [...SKINS.map((skin, i) => ({ skin, aura: skin.slice(6, 9), smoke: [[.62, .34, .50], [.28, .50, .52], [.66, .30, .30]][i], iris: skin.slice(6, 9).map(v => v * 1.3), lip: [0, 0, 0], ink: [0, 0, 0], dye: NONE })),
+const LOOKS = [...SKINS.map((skin, i) => ({ skin, aura: skin.slice(6, 9), smoke: [[.62, .34, .50], [.66, .30, .30]][i], iris: skin.slice(6, 9).map(v => v * 1.3), lip: [0, 0, 0], ink: [0, 0, 0], dye: NONE })),
   // 16 hair, 17 scarf, 18 under it, 19 coat, 20 fleece, 21 leather, 22 trousers, 23 shoes, 24 white, 25 metal, 26 shirt, 27 stripes, 28 glass, 29 leaves, 30 and 31 tulips, 31 streaks in the hair
   worn(0xe4ae90, [.95, .62, .72], [.60, .42, .40], 0xb8524e, 0x2a1a16, { 17: 0xe9dcae, 18: 0x1d1c26, 19: 0x343a34, 22: 0x121117, 23: 0x24242b, 24: 0xf4ece2, 28: 0x4d5a52, 29: 0x5b9a4c, 30: 0xe0557a, 31: 0x7d2a56 }),
   worn(0xf2cdb8, [.72, .82, 1.], [.36, .46, .62], 0xc9686a, 0x2a1812, { 16: 0x2a1814, 20: 0xdedbe0, 22: 0x1a1d2b, 24: 0xf2f0f0, 25: 0xe2c878, 26: 0xc3c9d4, 31: 0x3a231b }),
   worn(0xe2ab8c, [1., .86, .42], [.30, .50, .66], 0xc4605c, 0x4a3022, { 16: 0x6b4a34, 18: 0x1c1b26, 22: 0x131528, 24: 0xf2f0ee, 25: 0xe2c878, 26: 0xefe06e, 27: 0x262c4c, 28: 0x2a2428, 31: 0xd3b083 }),
   worn(0xe0a484, [.55, .66, 1.], [.36, .40, .60], 0xc87468, 0x1d1513, { 16: 0x171113, 19: 0x1e1a1f, 22: 0x101015, 23: 0x2a2a31, 24: 0xf0efef, 25: 0xd4d8de, 26: 0xf2f1f4, 31: 0x221a1b }),
-  worn(0xd69c70, [1., .74, .36], [.62, .44, .26], 0xb06a55, 0x1f1511, { 16: 0x1a1210, 21: 0x201d1e, 22: 0x0b0b0f, 23: 0x202026, 24: 0xf0efec, 25: 0xc9c6b4, 26: 0x121119, 31: 0x2a1d17 })];
+  worn(0xd69c70, [1., .74, .36], [.62, .44, .26], 0xb06a55, 0x1f1511, { 16: 0x1a1210, 21: 0x201d1e, 22: 0x0b0b0f, 23: 0x202026, 24: 0xf0efec, 25: 0xc9c6b4, 26: 0x121119, 31: 0x2a1d17 }),
+  worn(0xe0a888, [.45, .72, 1.], [.28, .42, .62], 0xb8604e, 0x2a1a16, {}), worn(0xe0a888, [.62, .80, 1.], [.34, .42, .60], 0xb8604e, 0x2a1a16, {}), worn(0x9a6a4c, [1., .52, .30], [.62, .36, .26], 0x8a4a3c, 0x1a1210, {}), worn(0xecc0a4, [.80, .70, 1.], [.46, .40, .62], 0xc06058, 0x1d1513, {})];   // the athletes bring a picture of their own, see photo
 const eyeOf = () => { const s = [0, 0, 0]; let n = 0; for (let i = 0; i < body.verts; i++) if (body.kind[i] === 3 && body.pos[i*3] > 0) { const p = vertex(i); for (let a = 0; a < 3; a++) s[a] += p[a]; n++; } return s.map(v => v / n); };
 const cam = { p: [0, 1.6, 1.2], q: [0, 0, 0, 1], turn: [0, 0, 0, 1], fov: 1.12 }, bursts = Array.from({ length: 8 }, () => ({ p: [0, 0, 0], t: -9, d: [0, 0, 0], w: 0 })), dents = Array.from({ length: 4 }, () => ({ bone: HEAD, p: [0, 0, 0], d: [0, 0, 0], t: -9, power: 0 }));
 let burstAt = 0, dentAt = 0;
@@ -747,7 +751,7 @@ const sprigs = [], blooms = [], meadow = [], loose = [];
   for (const s of spots(PHONE ? 40 : 76, .019, (p, n) => p[1] > 1.70 && (p[2] < .05 || p[1] > 1.757) && n[1] > -.35)) sprigs.push({ ...s, long: rand(.06, .17), leaves: 5 + random() * 3 | 0, seed: random(), back: 0 });
   for (const s of spots(PHONE ? 14 : 30, .045, (p, n) => p[1] > 1.18 && p[1] < 1.50 && n[2] < -.45 && abs(p[0]) < .2)) sprigs.push({ ...s, long: rand(.22, .46), leaves: 9 + random() * 4 | 0, seed: random(), back: 1 });
 }
-const takesRoot = kind => kind === 0 || kind > 15 && kind < 24 || kind === 26 || kind === 27;   // skin, hair and cloth
+const takesRoot = kind => kind === 0 || kind > 15 && kind < 24 || kind === 26 || kind === 27 || kind === 40;   // skin, hair and cloth
 // Brows, lips, beard and blush of a person as a small picture, one of the four to a channel. Drawn from outlines, nothing of a photo is in it.
 function paintFace({ name, lines: L, mark: M }) {
   const w = 256, h = 368, c = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true }), S = w / .16, at = ([x, y]) => [(x + .08) * S, (1.75 - y) * S], data = new Uint8Array(w * h * 4);
@@ -767,14 +771,15 @@ function paintFace({ name, lines: L, mark: M }) {
   return smoothTexture(data, w, h);
 }
 const smoothTexture = (data, w, h) => { const t = new THREE.DataTexture(data, w, h); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
+const photoOf = src => { const t = new THREE.Texture(), i = new Image(); t.flipY = false; i.onload = () => { t.image = i; t.needsUpdate = true; }; i.src = src; return t; };
 // Puts a rival's body on the bones: the shape, the clothes, the dust along the outline, the face. Each is made once.
 const closet = [{ body: plain, skin: foe3.geometry, dust: dust3.geometry, eyeAt: eyeOf(), paint: smoothTexture(new Uint8Array(4), 1, 1), sprigs: [...sprigs] }];
 function wear(r) {
-  const n = (RIVALS[r].person ?? -1) + 1, fresh = !closet[n]; if (fresh) closet[n] = { body: loadBoxer(PEOPLE[n - 1]), eyeAt: PEOPLE[n - 1].eye, paint: paintFace(PEOPLE[n - 1]), sprigs: [] };
+  const n = (RIVALS[r].person ?? -1) + 1, fresh = !closet[n]; if (fresh) closet[n] = { body: loadBoxer(PEOPLE[n - 1]), eyeAt: PEOPLE[n - 1].eye, paint: PEOPLE[n - 1].picture ? closet[0].paint : paintFace(PEOPLE[n - 1]), photo: PEOPLE[n - 1].picture && photoOf(PEOPLE[n - 1].picture), sprigs: [] };
   const w = closet[n]; body = w.body; if (fresh) { w.skin = some(skinGeometry(body), body.bodyEnd); w.dust = dustOver(); }
   body.joints.forEach((j, b) => { J[b].splice(0, 3, ...j); hisBones.boneInverses[b].makeTranslation(-j[0], -j[1], -j[2]); });
   const s = J[ARM], e = unit(sub(J[ELBOW], s)); foe3.geometry = w.skin; dust3.geometry = w.dust; sprigs.splice(0, sprigs.length, ...w.sprigs); blooms.length = 0;
-  put({ eyeAt: w.eyeAt, paint: w.paint, person: +(n > 0), upArm: [s[0], s[1], e[0], e[1]] });
+  put({ eyeAt: w.eyeAt, paint: w.paint, photo: w.photo || closet[0].paint, person: +(n > 0), upArm: [s[0], s[1], e[0], e[1]] });
 }
 wear(0);
 function plant(point, size, type = LILY, bones = null) {
@@ -959,7 +964,7 @@ function sees(f, i, kind, low) {
 function missed(i, { kind, low }) {
   whiff(i ? 1 : -1);
   if (match.phase !== 'fight') return; log(`sen.ıska("${moveName(i, kind, low)}")`, 'him'); me.air = max(0, me.air - .04);
-  if (!foe.act && foe.dizzy <= 0 && !foe.fallTo && foe.open <= 0 && random() < (foe.style.snap ?? .3 + .2 * (foe.person === undefined ? foe.rival : 1))) { foe.combo = pick(foe.style.answer).map(c => foe.side < 0 ? other(c) : c); foe.combo.first = true; foe.wait = .08; }
+  if (!foe.act && foe.dizzy <= 0 && !foe.fallTo && foe.open <= 0 && random() < (foe.style.snap ?? .3 + (foe.person === undefined ? .4 * foe.rival : .2))) { foe.combo = pick(foe.style.answer).map(c => foe.side < 0 ? other(c) : c); foe.combo.first = true; foe.wait = .08; }
 }
 // Moves that are not punches, and what they do to him.
 const free = () => match.phase === 'fight' && !foe.fallTo && foe.dizzy <= 0 && !(foe.act?.reach > 0);
@@ -1019,9 +1024,10 @@ function receive(f, a) {
 
 /* ---------- What stays on this computer ----------
    g: how strong the rivals are for you; wins per rival; a bud where you lost and never won; records. */
-const YOL = [0, 3, 4, 5, 1, 2, 6, 7].filter(r => RIVALS[r]), KEY = 'vurdukca-acar', testing = location.hash === '#test';   // YOL: from easy to hard
-const fresh = () => ({ v: 1, g: .6, yendi: Array(8).fill(0), tomurcuk: Array(8).fill(0), rekor: { ko: 0, seri: 0, mac: 0, galip: 0 }, ders: 0 }), depo = fresh();
-try { const d = testing ? null : JSON.parse(localStorage.getItem(KEY)), list = a => Array.isArray(a) && a.length === 8 && a.every(n => n >= 0); if (d?.v === 1 && d.g >= .4 && d.g <= 1.3 && list(d.yendi) && list(d.tomurcuk) && ['ko', 'seri', 'mac', 'galip'].every(k => d.rekor?.[k] >= 0)) Object.assign(depo, d); } catch {}
+const YOL = [0, 2, 4, 10, 8, 1, 9, 7, 3, 5, 6].filter(r => RIVALS[r]), KEY = 'vurdukca-acar', testing = location.hash === '#test';   // YOL: from easy to hard
+const fresh = () => ({ v: 1, g: .6, yendi: Array(11).fill(0), tomurcuk: Array(11).fill(0), rekor: { ko: 0, seri: 0, mac: 0, galip: 0 }, ders: 0 }), depo = fresh();
+try { const d = testing ? null : JSON.parse(localStorage.getItem(KEY)), list = a => Array.isArray(a) && a.length === 11 && a.every(n => n >= 0); for (const k of ['yendi', 'tomurcuk']) if (d?.[k]?.length === 8) d[k] = [d[k][0], ...d[k].slice(2), 0, 0, 0, 0];   // saved when Nilüfer was still the second of eight
+  if (d?.v === 1 && d.g >= .4 && d.g <= 1.3 && list(d.yendi) && list(d.tomurcuk) && ['ko', 'seri', 'mac', 'galip'].every(k => d.rekor?.[k] >= 0)) Object.assign(depo, d); } catch {}
 const keep = () => { if (!testing) try { localStorage.setItem(KEY, JSON.stringify(depo)); } catch {} };   // storage refused: play on without memory
 const REST_TIME = () => mode === 'camera' ? 20 : 5;   // real arms need longer
 
@@ -1042,7 +1048,7 @@ function newMatch(rival = chosen) {
 }
 // The garden: up to three open flowers for a beaten rival, one bud for one who still beats you. The middle stays free.
 let garden = 0;
-const sow = (r, m, bud, born) => { const k = YOL.indexOf(r); return { p: [(k % 2 ? 1 : -1) * (1 + .3 * (k >> 1) + .14 * m), 0, [-.7, -.1, -.5, .15][k >> 1] + .12 * m], tall: .3 + .08 * ((k * 5 + m * 3) % 4), size: .1, seed: ((k * 7 + m * 3) % 19) / 20, born, type: k % 2 ? LILY : LOTUS, r, bud }; };
+const sow = (r, m, bud, born) => { const k = YOL.indexOf(r); return { p: [(k % 2 ? 1 : -1) * (1 + .22 * (k >> 1) + .14 * m), 0, [-.7, -.1, -.5, .15, -.85, -.3][k >> 1] + .12 * m], tall: .3 + .08 * ((k * 5 + m * 3) % 4), size: .1, seed: ((k * 7 + m * 3) % 19) / 20, born, type: k % 2 ? LILY : LOTUS, r, bud }; };
 function growGarden(right = false) { for (const r of YOL) { const n = depo.yendi[r]; for (let m = 0; m < min(3, n || depo.tomurcuk[r]); m++) meadow.push(sow(r, m, !n, clock - 3)); } if (right) for (let i = meadow.length; i--;) if (innerWidth <= 760 || meadow[i].p[0] < 0) meadow.splice(i, 1); garden = meadow.length; }
 // After a match: garden, strength, records. Returns what there is to say about it.
 function remember(won) {
