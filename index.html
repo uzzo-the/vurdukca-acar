@@ -296,7 +296,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:ro
 /* Rage: a strip right under your health in the colour of your fighter; full, it glows and the gesture stands in your corner */
 .who>.ofke,.who>.ofke i{height:.55rem;clip-path:none!important}.who>.ofke{width:calc(100% - 1.6rem);margin-top:-.1rem}.who>.ofke i{background:var(--ben);transform-origin:0 50%}#foe>.ofke{height:.3rem}#foe>.ofke i{height:.3rem;background:var(--can);transform-origin:100% 50%}
 #ozel{display:none;grid-area:2/1/4/2;place-self:end start;align-items:center;gap:.9rem;min-width:64px;min-height:64px;padding:.5rem .6rem;color:#f1ebe0;text-align:left;font-size:1.35rem;line-height:1.2;font-weight:600;background:#08070aeb;box-shadow:inset 0 0 0 3px var(--ben);--ok:var(--ben)}
-#ozel svg{width:6.4rem;flex:none}#ozel span{max-width:12rem;padding-right:.6rem}.yalin #ozel span,.kam #ozel kbd{display:none}#vs #yuzun{width:46%;opacity:.4;mix-blend-mode:luminosity}
+#ozel svg{width:6.4rem;flex:none}#ozel span{max-width:12rem;padding-right:.6rem}.yalin:not(.kam) #ozel span,.kam #ozel kbd{display:none}.kam #ozel{background-image:linear-gradient(color-mix(in srgb,var(--ben) 55%,#0000) 0 0);background-repeat:no-repeat;background-size:calc(100%*var(--jest,0)) 100%}#vs #yuzun{width:46%;opacity:.4;mix-blend-mode:luminosity}
 .ofkeli #ozel{display:flex}#live.ofkeli{background:radial-gradient(52% 46% at 0 100%,color-mix(in srgb,var(--ben) 42%,#0000),#0000),radial-gradient(46% 24% at 0 0,color-mix(in srgb,var(--ben) 42%,#0000),#0000)}.ofkeli #ben>.ofke{overflow:visible}.ofkeli #ben>.ofke i{box-shadow:0 0 1rem .15rem var(--ben);animation:parla .6s infinite}@keyframes parla{50%{opacity:.55}}#foe>.ofke.az i{animation:parla .4s infinite}#ozel kbd{font-size:1.5rem;padding:.5rem .7rem;color:#f1ebe0;background:#08070a;border:2px solid #f1ebe0}
 @media (hover:none){.ofkeli #keys{display:none!important}#live:not(.kam) #ozel{min-width:76px;min-height:76px}}
 /* A scene: film bars come in, everything of the fight goes out and comes back */
@@ -1838,7 +1838,7 @@ const GARD = [[15, 41, 24, 33], [49, 41, 40, 33]], CIZIM = {
   10: { arms: [[17, 43, 27, 38], [47, 43, 37, 38]], ok: 'M8 52h48M13 47l-5 5 5 5M51 47l5 5-5 5' }, 8: { arms: [[16, 41, 23, 47], [47, 21, 46, 6]], once: [[16, 41, 23, 47], [49, 41, 40, 33]], ok: 'M57 26V8M53 12l4-4 4 4' },
   4: { arms: [[20, 45, 42, 33], [44, 45, 22, 33]], ok: 'M10 24h9M15 20l4 4-4 4M54 24h-9M49 20l-4 4 4 4' }, 2: { arms: [[13, 31, 3, 30], [48, 38, 40, 21]], ok: 'M14 20H4M8 16l-4 4 4 4' },
   0: { arms: [[15, 43, 28, 38], [49, 43, 36, 38]], ok: 'M6 28h9M11 24l4 4-4 4M58 28h-9M53 24l-4 4 4 4M27 50v6M32 50v6M37 50v6' },
-  11: { arms: [[13, 36, 4, 33], [51, 36, 60, 33]], once: [[16, 43, 29, 38], [48, 43, 35, 38]], ok: 'M26 47H12M17 42l-5 5 5 5M38 47h14M47 42l5 5-5 5' }, 12: { arms: [[15, 20, 29, 6], [49, 20, 35, 6]], once: [[13, 20, 13, 6], [51, 20, 51, 6]], ok: 'M4 4l5 4M2 13h6M60 4l-5 4M62 13h-6M29 47v8M35 47v8' } };
+  11: { arms: [[13, 36, 4, 33], [51, 36, 60, 33]], once: [[16, 43, 29, 38], [48, 43, 35, 38]], ok: 'M26 47H12M17 42l-5 5 5 5M38 47h14M47 42l5 5-5 5' }, 12: { arms: [[15, 20, 29, 6], [49, 20, 35, 6]], once: GARD, ok: 'M12 22V8M8 12l4-4 4 4M52 22V8M48 12l4-4 4 4' } };
 const drawn = r => { const { arms, once, wheel, palm, ok } = CIZIM[r], arm = ([[a, b, c, d], [e, f, g, h]]) => `<path d="M22 30L${a} ${b}L${c} ${d}M42 30L${e} ${f}L${g} ${h}"/>`, fist = ([[, , c, d], [, , g, h]]) => `<circle class="dolu" cx="${c}" cy="${d}" r="2.6"/>` + (palm ? `<path d="M${g - 5} ${h - 3}v-7M${g - 2} ${h - 4}v-10M${g + 2} ${h - 4}v-10M${g + 5} ${h - 3}v-7M${g - 6} ${h - 1}h12"/>` : `<circle class="dolu" cx="${g}" cy="${h}" r="2.6"/>`);
   return `${once ? `<g class="once">${arm(once)}</g>` : ''}<circle cx="32" cy="17" r="6.5"/><path class="govde" d="${wheel ? 'M22 30h20' : 'M22 30h20l-3 28H25z'}"/>${arm(arms)}${fist(arms)}<path class="ok" d="${ok}"/>`; };
 const touch = matchMedia('(hover: none)'), bare = r => { const p = paint(r); return `--g:${p.ground};--d:${p.dark};--a:${CIZGI[r].accent};--p:${p.light};--y:${p.onGround}`; };
@@ -2134,37 +2134,52 @@ function choose(i) {
 }
 onPunch = s => { if (mode !== 'camera') return; answer('LR'[s.i] + s.punch.kind); const { kind, open, pace } = s.punch; throwPunch(s.i, open ? 't' : kind, pace, !open && seen.head.s[1] - neutral.head[1] < -.1); choose(s.i); };
 onTease = s => { if (mode === 'camera') tease(s.i); };
-/* The gesture that starts your special move, one for each fighter. Looked for only while the rage bar is full.
-   a, b: your left and right hand, metres from the eyes, x to your right, y up; far: how much nearer to the camera than in your guard; open: flat hand. Steps come one after the other; a step is held for its time, the next one has to follow within `soon` seconds. */
-const both = f => (a, b) => f(a) && f(b), gap = (a, b) => hypot(a.x - b.x, a.y - b.y), either = f => (a, b) => f(a, b) || f(b, a);
+/* The gesture that starts your special move, one for each fighter. Looked for only while the rage bar is full, so a gesture missed is worse than one that starts early.
+   a, b: your left and right hand, metres from the eyes, x to your right, y up; far: how much nearer to the camera than in your guard; open: flat hand. Steps come one after the other; a step adds up to its time, the next one has to follow within `soon` seconds.
+   A step may ask for no more than the picture can show from 85 cm: see forJest() for hands that leave it. */
+const both = f => (a, b) => f(a) && f(b), gap = (a, b) => hypot(a.x - b.x, a.y - b.y), either = f => (a, b) => f(a, b) || f(b, a), chest = both(h => h.y < 0 && h.y > -.6), joined = (a, b, d) => gap(a, b) < d || a.out || b.out;   // above the picture nobody sees how close they are
 const JEST = {
-  6: { say: 'İki kolunu V gibi aç', steps: [[(a, b) => a.y > .12 && b.y > .12 && a.x < -.3 && b.x > .3, .35]] },
-  5: { say: 'Direksiyon çevir', soon: .9, steps: [1, -1, 1].map(s => [(a, b) => gap(a, b) > .22 && gap(a, b) < .62 && s * (a.y - b.y) > .15 && max(a.y, b.y) < .02 && max(a.far, b.far) < .3, .05]) },
-  7: { say: 'Yumruklarını başının üstünde birleştir, indir', soon: .9, steps: [[(a, b) => a.y > .1 && b.y > .1 && gap(a, b) < .24, .2], [(a, b) => a.y < -.2 && b.y < -.2 && gap(a, b) < .4, 0]] },
-  3: { say: 'İki elini kaldır, hızla indir', soon: .7, steps: [[(a, b) => a.y > .1 && b.y > .1 && gap(a, b) > .26, .2], [both(h => h.y < -.25), 0]] },
-  1: { say: 'Açık avucunu kameraya uzat', steps: [[either((h, o) => h.open && h.far > .22 && h.y > -.3 && o.far < .12), .6]] },
-  9: { say: 'Kollarını iki yana aç', steps: [[(a, b) => a.x < -.48 && b.x > .48 && both(h => h.y > -.5 && h.y < .1)(a, b), .35]] },
-  10: { say: 'İki elini birlikte sağa sola salla', soon: .9, steps: [1, -1, 1].map(s => [(a, b) => gap(a, b) < .6 && s * (a.x + b.x) / 2 > .16 && max(a.far, b.far) < .3, 0]) },
-  8: { say: 'Tek yumruğunu yukarı kaldır', steps: [[either((h, o) => h.y > .22 && !h.open && o.y < -.12), .4]] },
-  4: { say: 'Kollarını göğsünde çaprazla', steps: [[(a, b) => a.x > b.x + .1 && both(h => h.y < -.12 && h.y > -.55)(a, b), .45]] },
-  2: { say: 'Bir kolunu yana uzat, öbür elin yanağında', steps: [[either((h, o) => abs(h.x) > .5 && h.y > -.38 && h.y < .12 && abs(o.x) < .22 && o.y > -.3 && o.y < .08), .45]] },
-  0: { say: 'Yumruklarını üç kez tokuştur', soon: .6, steps: [[(a, b) => gap(a, b) < .15, 0], [(a, b) => gap(a, b) > .24, 0], [(a, b) => gap(a, b) < .15, 0], [(a, b) => gap(a, b) > .24, 0], [(a, b) => gap(a, b) < .15, 0]].map(([f, t]) => [(a, b) => both(h => h.y < -.08 && h.y > -.5 && !h.open && h.far < .3)(a, b) && f(a, b), t]) },
-  11: { say: 'Ellerini göğsünde birleştir, yanlara aç', soon: .9, steps: [[(a, b) => gap(a, b) < .16 && both(h => h.y < -.1 && h.y > -.5 && h.far < .3)(a, b), .12], [(a, b) => a.x < -.34 && b.x > .34 && both(h => h.y < .05 && h.y > -.5)(a, b), 0]] },
-  12: { say: 'Başının üstünde iki kez alkışla', soon: .7, steps: [(a, b) => gap(a, b) < .17, (a, b) => gap(a, b) > .34, (a, b) => gap(a, b) < .17].map(f => [(a, b) => a.y > .14 && b.y > .14 && f(a, b), 0]) },
+  6: { say: 'İki kolunu V gibi aç', steps: [[(a, b) => a.y > .05 && b.y > .05 && a.x < -.2 && b.x > .2, .25]] },
+  5: { say: 'Direksiyon çevir', soon: 1.2, steps: [1, -1, 1].map(s => [(a, b) => gap(a, b) > .15 && gap(a, b) < .7 && s * (a.y - b.y) > .12 && max(a.y, b.y) < .04 && max(a.far, b.far) < .25, .06]) },
+  7: { say: 'Yumruklarını başının üstünde birleştir, indir', soon: 1.2, steps: [[(a, b) => a.y > .1 && b.y > .1 && joined(a, b, .26), .18], [both(h => h.y < -.12), 0]] },
+  3: { say: 'İki elini kaldır, hızla indir', soon: 1, steps: [[(a, b) => a.y > .1 && b.y > .1 && gap(a, b) > .2, .15], [both(h => h.y < -.16), 0]] },
+  1: { say: 'Açık avucunu kameraya uzat', steps: [[either((h, o) => h.open && h.far > .15 && h.y > -.4 && o.far < .15), .45]] },
+  9: { say: 'Kollarını iki yana aç', steps: [[(a, b) => a.x < -.36 && b.x > .36 && both(h => h.y > -.55 && h.y < .25)(a, b), .25]] },
+  10: { say: 'İki elini birlikte sağa sola salla', soon: 1.2, steps: [1, -1, 1].map(s => [(a, b) => gap(a, b) < .6 && s * (a.x + b.x) / 2 > .12 && max(a.far, b.far) < .25, .03]) },
+  8: { say: 'Tek yumruğunu yukarı kaldır', steps: [[either((h, o) => h.y > .14 && o.y < -.05), .4]] },
+  4: { say: 'Kollarını göğsünde çaprazla', steps: [[(a, b) => a.x > b.x + .03 && both(h => h.y < -.08 && h.y > -.6)(a, b), .3]] },
+  2: { say: 'Bir kolunu yana uzat, öbür elin yanağında', steps: [[either((h, o) => abs(h.x) > .36 && h.y > -.45 && h.y < .2 && abs(o.x) < .25 && o.y > -.35 && o.y < .12), .45]] },
+  0: { say: 'Yumruklarını üç kez tokuştur', soon: .8, steps: [1, 0, 1, 0, 1].map(t => [(a, b) => chest(a, b) && max(a.y, b.y) < -.08 && max(a.far, b.far) < .2 && abs(a.y - b.y) < .12 && (t ? gap(a, b) < .13 : gap(a, b) > .165), 0]) },
+  11: { say: 'Ellerini göğsünde birleştir, yanlara aç', soon: 1.2, steps: [[(a, b) => gap(a, b) < .14 && chest(a, b) && max(a.far, b.far) < .3, .1], [(a, b) => a.x < -.27 && b.x > .27 && both(h => h.y < .1 && h.y > -.6)(a, b), 0]] },
+  12: { say: 'Ellerini başının üstünde birleştir, tut', steps: [[(a, b) => a.y > .1 && b.y > .1 && joined(a, b, .22), .5]] },
 };
-const jestAt = () => ({ k: 0, held: 0, since: 0 });
-// One look further; true when the gesture is complete. An unseen hand proves nothing: it neither counts nor breaks a step for a moment.
+const jestAt = () => ({ k: 0, held: 0, since: 0, gone: 0 });
+// One look further; true when the gesture is complete. An unseen hand or one bad look proves nothing: it takes a little back, never everything.
 function jest(who, s, a, b, dt) {
   const { steps, soon = .9 } = JEST[who], [test, long] = steps[s.k]; s.since += dt;
-  if (!a || !b) { if ((s.gone = (s.gone || 0) + dt) > .25) Object.assign(s, jestAt()); return false; } s.gone = 0;
+  if (!a || !b) { if ((s.gone += dt) > .4) Object.assign(s, jestAt()); return false; } s.gone = 0;
   if (s.k && s.since > soon + long) return Object.assign(s, jestAt()), false;
-  if (!test(a, b)) return s.held = 0, false; s.held += dt; if (s.held < long) return false;
+  if (!test(a, b)) return s.held = max(0, s.held - 1.5 * dt), false; s.held += dt; if (s.held < long) return false;
   if (++s.k < steps.length) { s.held = s.since = 0; return false; } Object.assign(s, jestAt()); return true;
 }
-// What the tracker sees, in the words of JEST. Read once per look of the camera.
-const forJest = () => seen.hands.map((h, i) => { const n = neutral.hands[i]; return !h?.p || h.lost > .1 ? null : { x: h.p[0], y: h.p[1], far: (h.reach ?? n[2]) - n[2], open: h.bent.length > 2 && !!h.joints && seen.at - h.joints.at < 250 && middle(h.bent) < .35 }; });
-const sign_ = jestAt(); let signed = 0;
-function readJest(at) { const dt = min(.2, (at - signed) / 1000); signed = at; if (me.rage >= 1 && match.phase === 'fight' && jest(me.fighter, sign_, ...forJest(), dt)) useSpecial(); }
+/* What the tracker sees, in the words of JEST. Read once per look of the camera.
+   Two touching hands are seen as one, and raised or spread ones leave the picture. So a lost hand is with the other one if it was last seen beside it, or beyond the edge it was moving to. */
+function whereLost(h, o) {
+  const [x, y] = h.p.map((v, k) => v + clamp(h.track.u[k] * .1, -.2, .2)), [ex, ey] = seen.head.s, side = .5 / seen.m, half = seen.tall / 2 / seen.m, near = .13;
+  if (!o.lost && hypot(h.p[0] - o.p[0], h.p[1] - o.p[1]) < .2 && hypot(x - o.p[0], y - o.p[1]) < .2) return 'with';
+  const left = x < near - side - ex, right = x > side - ex - near, up = y > half - ey - near, down = y < near - half - ey;
+  return left || right || up || down ? { x: left ? min(x, -side - ex) : right ? max(x, side - ex) : x, y: up ? max(y, half - ey) + .05 : down ? min(y, -half - ey) : y, up } : null;
+}
+const forJest = () => seen.hands.map((h, i) => {
+  const o = seen.hands[1 - i]; if (!h?.p || !h.track) return null; if (!h.lost) h.out = undefined; else if (h.out === undefined && o?.p) h.out = whereLost(h, o);
+  const at = q => ({ x: q[0], y: q[1] }), own = q => q.lost && q.out?.up !== undefined && q.lost < 1.5 ? q.out : null, p = !h.lost ? at(h.p) : own(h) || (h.out === 'with' ? !o.lost ? at(o.p) : own(o) : h.lost < .1 && at(h.p)); if (!p) return null;
+  return { x: p.x, y: p.y, out: !!p.up, far: seen.at - h.own < 300 ? h.reach - neutral.hands[i][2] : 0, open: h.bent.length > 2 && !!h.joints && seen.at - h.joints.at < 400 && middle(h.bent) < .45 }; });
+const sign_ = jestAt(); let signed = 0, made = -1e9;   // made: when the gesture was complete; it waits a moment for him to stand again
+function readJest(at) {
+  const dt = min(.2, (at - signed) / 1000); signed = at; if (me.rage < 1 || match.phase !== 'fight') return made = -1e9;
+  if (jest(me.fighter, sign_, ...forJest(), dt)) made = at; if (at - made < 2500 && useSpecial()) made = -1e9;
+  const { steps } = JEST[me.fighter]; $('ozel').style.setProperty('--jest', at - made < 2500 ? 1 : (sign_.k + min(1, sign_.held / (steps[sign_.k][1] || 1))) / steps.length);
+}
 function bodyMoves(d, dt) {   // d: how far your head is from where you started
   const [a, b] = seen.hands, both = test => a.p && b.p && test(a) && test(b), hold = (k, on, long) => { const was = me[k]; me[k] = on ? was + dt : 0; return was < long && me[k] >= long; };
   if (hold('down', both(h => h.p[1] < -.33 || h.lost > .3), .5)) call('gardın indi');
