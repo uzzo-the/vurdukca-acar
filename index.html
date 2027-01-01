@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Direkt</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23cf101c' d='M0 0h32v26l-6 6H0z'/%3E%3Cpath fill='%23f1ebe0' fill-rule='evenodd' d='M8 6h8c6 0 9 4 9 10s-3 10-9 10H8zm5 5v10h3c3 0 4-2 4-5s-1-5-4-5z'/%3E%3C/svg%3E">
 <link rel="modulepreload" id="three" href="https://cdn.jsdelivr.net/npm/three@0.188.0/+esm">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Sofia+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
@@ -119,7 +120,7 @@ kbd{font:600 .85rem/1 "Sofia Sans",system-ui,sans-serif;color:var(--kemik);paddi
 .cubuk{height:.8rem;background:repeating-linear-gradient(105deg,#0000 0 .5rem,var(--zemin) .5rem .62rem),#f1ebe024;overflow:hidden;position:relative}
 .cubuk i{position:absolute;inset:0;background:repeating-linear-gradient(105deg,#0000 0 .5rem,#0c090c .5rem .62rem),var(--renk);transform-origin:left;transition:clip-path .26s cubic-bezier(.2,.9,.1,1)}
 .huy{line-height:1.35}.huy b{display:block;margin-bottom:.25rem}
-.yol{align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:.45rem}.yol .isik{grid-column:1/-1}
+.gir{display:grid;gap:.45rem}.yol{align-self:end;display:grid;grid-template-columns:1fr 1fr;gap:.45rem}.yol .isik{grid-column:1/-1}
 .uyari{position:fixed;z-index:3;inset:calc(var(--ust) + 3.4rem) var(--sag) auto var(--sol);max-width:34rem;margin:auto;padding:.9rem 1.3rem;background:#120d10f5;border-left:4px solid var(--renk);pointer-events:none}
 #ilk{margin-left:0;max-width:22rem}@media (max-aspect-ratio:1/1){#ilk{inset:auto var(--sag) 44svh var(--sol);max-width:none}}#ilk:not([hidden]){display:flex;flex-wrap:wrap;gap:.5rem;pointer-events:auto}#ilk p{flex-basis:100%}.kan{white-space:nowrap}.skor small{font-size:inherit}@media (max-aspect-ratio:1/1){.scene.first .ust{gap:.5rem}}@media (max-width:380px){.skor small{display:none}}@media (max-height:500px) and (min-aspect-ratio:1/1){.scene.first .skor span{display:none}[data-levha="fener"] #kadro .kart{background:var(--zemin)!important}}header .kan{min-height:44px;background:var(--cam)}
 #wait{z-index:2}#wait .bar{width:100%;height:5px;margin-top:.6rem}#wait .bar i{background:var(--renk);transform:scaleX(0)}body.live #wait{display:none}
@@ -230,7 +231,7 @@ kbd{font:600 .85rem/1 "Sofia Sans",system-ui,sans-serif;color:var(--kemik);paddi
   .scene.first .ust{align-self:start;padding-top:var(--ust)}
   .scene.first nav{display:none}.afis{grid-column:1/-1;align-self:start}.afis h2{font-size:min(8.6vw,3.4rem);max-width:none}.afis p{display:block;margin-top:.2rem;font-size:1.05rem}
   .serit{grid-row:2;align-self:stretch;grid-template:1fr auto auto/auto 1fr;align-items:end;gap:.6rem 1.4rem;min-height:0;padding:0;background:none;clip-path:none}.serit::before,.serit::after{display:none}
-  .serit .isik{grid-column:1/-1}.serit .ad{font-size:1.9rem;line-height:1.2}.sirada,#kept{padding:0;border:0}#kept span:nth-child(n+3){display:none}
+  .serit .gir{grid-column:1/-1;grid-template-columns:1.5fr 1fr}.serit .ad{font-size:1.9rem;line-height:1.2}.sirada,#kept{padding:0;border:0}#kept span:nth-child(n+3){display:none}
   #kadro{grid-template:58% auto auto minmax(0,1fr)/100%;gap:0;padding:0}
   #kadro .ust{grid-row:1;align-self:start;padding:var(--ust) var(--sag) 0 var(--sol)}#kadro h2{font-size:1.45rem}#kadro .ust{gap:.5rem}#kadro .ust>:is(h2,.skor){padding-inline:.55rem}#kadro h2,.skor b{white-space:nowrap}.skor span{display:none}
   #kadro .zorluk{--b:1.9rem;width:auto!important;margin-inline:0!important;grid-row:3;grid-column:1;justify-self:stretch;align-self:start;max-width:none;margin-top:3px;grid-template-columns:auto 1fr;gap:0 1rem;align-items:center;justify-items:end;height:3.4rem;box-sizing:border-box;padding:.2rem var(--sag) .2rem var(--sol);clip-path:none}
@@ -248,7 +249,7 @@ kbd{font:600 .85rem/1 "Sofia Sans",system-ui,sans-serif;color:var(--kemik);paddi
   /* the ring: the clock between the names, the two bars meet below it; at the bottom keys or your picture, then the buttons */
   #live{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 .45rem}#foe{grid-area:1/2}
   .who>span{font-size:1.6rem;line-height:2.9rem}.who>.bar{height:1rem}.who>.bar,.who>.bar i,.who>.bar b{--c:1rem}
-  #clock{grid-area:auto;position:absolute;top:var(--ust);left:50%;transform:translateX(-50%)}#clock strong{font-size:2.6rem;line-height:2.9rem;min-width:2.3em}#round{display:none;position:absolute;top:4.6rem;left:50%;transform:translateX(-50%);white-space:nowrap}[data-evre="rest"] #round,.drill #round{display:block}[data-evre="rest"] .alt{visibility:hidden}
+  #clock{grid-area:auto;position:absolute;top:var(--ust);left:50%;transform:translateX(-50%)}#clock strong{font-size:2.6rem;line-height:2.9rem;min-width:2.3em}#round{display:none;position:absolute;top:4.6rem;left:50%;transform:translateX(-50%);white-space:nowrap}[data-evre="rest"] #round,:is(.drill,.kule) #round{display:block}[data-evre="rest"] .alt{visibility:hidden}
   .alt{gap:.5rem;min-height:1.6rem;white-space:nowrap}#derece{display:none}
   #sol{grid-area:2/1/3/3;margin-top:1svh;gap:.5rem}#say{grid-area:2/1/3/3}
   #side{grid-area:3/1/4/3;justify-self:stretch;flex-flow:row wrap;justify-content:space-between}#call{flex-basis:100%;text-align:right}#keys{flex-basis:100%;grid-template-columns:repeat(4,auto);justify-content:space-between;font-size:.95rem}#side .actions{margin-left:auto}
@@ -297,7 +298,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:ro
 .who>.ofke,.who>.ofke i{height:.55rem;clip-path:none!important}.who>.ofke{width:calc(100% - 1.6rem);margin-top:-.1rem}.who>.ofke i{background:var(--ben);transform-origin:0 50%}#foe>.ofke{height:.3rem}#foe>.ofke i{height:.3rem;background:var(--can);transform-origin:100% 50%}
 #ozel{display:none;grid-area:2/1/4/2;place-self:end start;align-items:center;gap:.9rem;min-width:64px;min-height:64px;padding:.5rem .6rem;color:#f1ebe0;text-align:left;font-size:1.35rem;line-height:1.2;font-weight:600;background:#08070aeb;box-shadow:inset 0 0 0 3px var(--ben);--ok:var(--ben)}
 #ozel svg{width:6.4rem;flex:none}#ozel span{max-width:12rem;padding-right:.6rem}.yalin:not(.kam) #ozel span,.kam #ozel kbd{display:none}.kam #ozel{background-image:linear-gradient(color-mix(in srgb,var(--ben) 55%,#0000) 0 0);background-repeat:no-repeat;background-size:calc(100%*var(--jest,0)) 100%}#vs #yuzun{width:46%;opacity:.4;mix-blend-mode:luminosity}
-.ofkeli #ozel{display:flex}#live.ofkeli{background:radial-gradient(52% 46% at 0 100%,color-mix(in srgb,var(--ben) 42%,#0000),#0000),radial-gradient(46% 24% at 0 0,color-mix(in srgb,var(--ben) 42%,#0000),#0000)}.ofkeli #ben>.ofke{overflow:visible}.ofkeli #ben>.ofke i{box-shadow:0 0 1rem .15rem var(--ben);animation:parla .6s infinite}@keyframes parla{50%{opacity:.55}}#foe>.ofke.az i{animation:parla .4s infinite}#ozel kbd{font-size:1.5rem;padding:.5rem .7rem;color:#f1ebe0;background:#08070a;border:2px solid #f1ebe0}
+.ofkeli #ozel{display:flex}.kule #foeFalls{display:none}#live.ofkeli{background:radial-gradient(52% 46% at 0 100%,color-mix(in srgb,var(--ben) 42%,#0000),#0000),radial-gradient(46% 24% at 0 0,color-mix(in srgb,var(--ben) 42%,#0000),#0000)}.ofkeli #ben>.ofke{overflow:visible}.ofkeli #ben>.ofke i{box-shadow:0 0 1rem .15rem var(--ben);animation:parla .6s infinite}@keyframes parla{50%{opacity:.55}}#foe>.ofke.az i{animation:parla .4s infinite}#ozel kbd{font-size:1.5rem;padding:.5rem .7rem;color:#f1ebe0;background:#08070a;border:2px solid #f1ebe0}
 @media (hover:none){.ofkeli #keys{display:none!important}#live:not(.kam) #ozel{min-width:76px;min-height:76px}}
 /* A scene: film bars come in, everything of the fight goes out and comes back */
 :is(.who,#clock,#side){transition:opacity .25s}#live::before,#live::after{content:"";position:absolute;left:0;right:0;height:9svh;background:#000;transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none}#live::before{top:0;transform:translateY(-101%)}#live::after{bottom:0;transform:translateY(101%)}
@@ -434,7 +435,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:ro
       <div class="afis"><h2>Kumanda yok, kolların var.</h2><p>Kameranın karşısına geç ve yumruğunu at.</p></div>
       <p class="sirada"><small id="siradaki">Sıradaki rakibin</small><span class="ad" id="sirada"></span></p>
       <div id="kept"></div>
-      <span class="isik"><button class="main" id="sec-ac">Rakibini seç</button></span>
+      <div class="gir"><span class="isik"><button class="main" id="sec-ac">Rakibini seç</button></span><button class="quiet" id="kule-ac"></button></div>
     </div>
   </section>
   <section id="kadro" hidden aria-labelledby="kadro-ad">
@@ -477,6 +478,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:ro
       <dt>Kamerayla</dt><dd>Güncel bir tarayıcı yeter. Kolunu uzatınca ekrana bir karış kalsın; yüzün ve iki yumruğun görünsün, biri ötekini kapatmasın.</dd>
       <dt>Antrenman</dt><dd>Oyun bir yumruk söyler, torba parlayınca vurursun. Sonunda hangisini yanlış okuduğunu görürsün.</dd>
       <dt>Maç</dt><dd>Üç raunt, birer dakika. Üç kez düşen nakavt olur.</dd>
+      <dt>Kule</dt><dd>Bütün rakipler art arda, birer raunt. Rakip bir kez düşerse gider, senin bütün kulede üç düşüşün var. Canın ve öfken sonraki kata taşınır.</dd>
+      <dt>Hareketi çalış</dt><dd>Dövüşçünü seçerken açılır. Özel hareketini öfke beklemeden kameraya yaparsın.</dd>
       <dt>Zorluk</dt><dd>Kolay ve Normal senin seviyene iner, Çılgın az yumuşar, İmkânsız hiç yumuşamaz. Kamerasız dövüşte hepsi tam gücüyle gelir.</dd>
     </dl>
     <dl class="desk"><dt>Sol / sağ tık</dt><dd>Direkt</dd><dt>Q / E</dt><dd>Kroşe</dd><dt>Z / C</dt><dd>Aparkat</dd><dt>V / B</dt><dd>Tokat</dd><dt>A / D / S / W</dt><dd>Yana kay, eğil, yaklaş</dd><dt>Boşluk</dt><dd>Gard</dd><dt>R</dt><dd>Öfke dolunca özel hareket</dd><dt>F / R / T</dt><dd>Feyk, itme, meydan okuma</dd><dt>Esc</dt><dd>Ringden in</dd></dl>
@@ -1762,6 +1765,7 @@ function taunt() {
   foe.rage = foe.style.temper; foe.guardTo = 0; foe.wait = min(foe.wait, .5); roar(.7);
 }
 function useSpecial() {   // for the gesture, the key and the button
+  if (match.phase === 'prova') return provaDone();
   if (me.rage < 1 || bag.on || match.phase !== 'fight' || foe.fallTo || foe.fall > .2 || foe.omen) return false; me.rage = 0; play3('ozel'); return true;
 }
 // His own special move, once a match, for the hard ones: OMEN seconds before it the light goes and the wall tells you to cover.
@@ -1843,11 +1847,13 @@ const drawn = r => { const { arms, once, wheel, palm, ok } = CIZIM[r], arm = ([[
   return `${once ? `<g class="once">${arm(once)}</g>` : ''}<circle cx="32" cy="17" r="6.5"/><path class="govde" d="${wheel ? 'M22 30h20' : 'M22 30h20l-3 28H25z'}"/>${arm(arms)}${fist(arms)}<path class="ok" d="${ok}"/>`; };
 const touch = matchMedia('(hover: none)'), bare = r => { const p = paint(r); return `--g:${p.ground};--d:${p.dark};--a:${CIZGI[r].accent};--p:${p.light};--y:${p.onGround}`; };
 const YOL = [0, 10, 2, 4, 11, 8, 3, 1, 9, 7, 12, 5, 6].filter(r => RIVALS[r]), KEY = 'vurdukca-acar', testing = location.hash === '#test';   // YOL: from easy to hard
-const SEATS = CIZGI.length, fresh = () => ({ v: 1, g: .6, yendi: Array(SEATS).fill(0), tomurcuk: Array(SEATS).fill(0), rekor: { ko: 0, seri: 0, mac: 0, galip: 0 }, ders: 0, kan: true, not: 0, ben: RIVALS[6] ? 6 : 0 }), depo = fresh();
+const SEATS = CIZGI.length, fresh = () => ({ v: 1, g: .6, yendi: Array(SEATS).fill(0), tomurcuk: Array(SEATS).fill(0), rekor: { ko: 0, seri: 0, mac: 0, galip: 0 }, ders: 0, kule: 0, kan: true, not: 0, ben: RIVALS[6] ? 6 : 0 }), depo = fresh();
 try { const d = testing ? null : JSON.parse(localStorage.getItem(KEY)), list = a => Array.isArray(a) && a.length === SEATS && a.every(n => n >= 0); for (const k of ['yendi', 'tomurcuk']) { if (d?.[k]?.length === 8) d[k] = [d[k][0], ...d[k].slice(2), 0, 0, 0, 0]; while (d?.[k]?.length > 10 && d[k].length < SEATS) d[k].push(0); }   // saved when Nilüfer was still the second of eight, or when there were eleven
-  if (d?.v === 1 && d.g >= .4 && d.g <= 1.3 && list(d.yendi) && list(d.tomurcuk) && ['ko', 'seri', 'mac', 'galip'].every(k => d.rekor?.[k] >= 0)) Object.assign(depo, d); if (!Number.isInteger(depo.ben) || !RIVALS[depo.ben]) depo.ben = fresh().ben; depo.kan = depo.kan !== false; } catch {}
+  if (d?.v === 1 && d.g >= .4 && d.g <= 1.3 && list(d.yendi) && list(d.tomurcuk) && ['ko', 'seri', 'mac', 'galip'].every(k => d.rekor?.[k] >= 0)) Object.assign(depo, d); if (!Number.isInteger(depo.ben) || !RIVALS[depo.ben]) depo.ben = fresh().ben; depo.kan = depo.kan !== false; if (!(depo.kule >= 0 && depo.kule <= SEATS)) depo.kule = 0; } catch {}
 me.fighter = depo.ben;   // whom you play
 const keep = () => { if (!testing) try { localStorage.setItem(KEY, JSON.stringify(depo)); } catch {} };   // storage refused: play on without memory
+// The tower: all rivals one after the other, one round each; the first fall sends a rival away, your health, falls and rage go on with you.
+const kule = { on: false, n: 0 }, CARE = 15; let prova = false; const tower = () => kule.on && !bag.on && !prova, bout = () => tower() ? `${kule.n + 1}. kat` : `${match.round}. raunt`;   // n: rivals beaten so far, CARE: health you get back between two; prova: you practise your own gesture
 const REST_TIME = () => mode === 'camera' ? 20 : 5;   // real arms need longer
 
 /* ---------- The match ---------- */
@@ -1858,12 +1864,12 @@ function slam(e, delay = 0, from = 2.2) {   // stays until its text is taken awa
   const ms = 260, at = t => min(t / ms, 1); play(e, [{ scale: from, opacity: 0, easing: 'cubic-bezier(.5,0,.9,.4)' }, { scale: .93, opacity: 1, offset: at(110) }, { scale: 1.035, opacity: 1, offset: at(175) }, { scale: 1, opacity: 1 }], ms, { delay });
 }
 const say = (big = '', small = '') => { const news = big && $('big').textContent !== big; write('big', big); write('small', small); $('say').classList.toggle('rakam', /^\d+$/.test(big)); if (news) slam($('big'), 0, 1.5); };
-const WORDS = { drill: () => 'TORBA', bell: () => match.round + '. RAUNT', fight: () => foe.name, foeDown: () => 'DÜŞTÜ', ko: () => 'NAKAVT', lost: () => foe.name };   // what the wall says from this phase on
+const WORDS = { drill: () => 'TORBA', bell: () => bout().toLocaleUpperCase('tr'), fight: () => foe.name, foeDown: () => 'DÜŞTÜ', ko: () => 'NAKAVT', lost: () => foe.name };   // what the wall says from this phase on
 const GIANT = ['bell', 'bitir', 'foeDown', 'meDown', 'ko'], PANEL = ['rest', 'won', 'lost', 'score'];   // phases of one big word; phases that open the strip
 const phase = (p, big, small) => {
   Object.assign(match, { phase: p, t: 0 }); if (p in WORDS) poster(WORDS[p]());
   const live = $('live'), box = $('say').classList, card = p === 'bell' && match.round === 1; live.dataset.evre = p; live.classList.remove('karsi'); live.classList.toggle('end', ['won', 'ko', 'lost', 'score'].includes(p)); live.classList.toggle('setup', p === 'gard' || p === 'warm'); live.classList.toggle('dolu', p === 'gard' || p === 'meDown'); box.toggle('cam', PANEL.includes(p)); box.toggle('dev', GIANT.includes(p));
-  if (p !== 'fight') halt($('sol')); if (p === 'rest' || p === 'won' || p === 'lost') cells([[me.clean, 'temiz isabet'], [me.thrown, 'yumruk attın'], [me.best, 'en uzun seri'], me.falls > foe.falls ? [me.falls, 'kez düştün'] : [foe.falls, 'kez düşürdün']]);
+  if (p !== 'fight') halt($('sol')); if (p === 'rest' || p === 'won' || p === 'lost') cells([[me.clean, 'temiz isabet'], [me.thrown, 'yumruk attın'], [me.best, 'en uzun seri'], tower() ? [kule.n, 'rakip yendin'] : me.falls > foe.falls ? [me.falls, 'kez düştün'] : [foe.falls, 'kez düşürdün']]);
   say(big, small); if (big) slam($('big'), 0, p === 'meDown' ? 2.2 : 1.4); if (card) versus(); else for (const e of [$('vs'), ...live.querySelectorAll('.who,#clock')]) halt(e);
 };
 const cells = list => $('sayi').innerHTML = list.map(([n, what]) => `<p><b>${n}</b>${what}</p>`).join('');
@@ -1890,9 +1896,10 @@ const call = text => { $('call').textContent = text; play($('call'), [{ translat
 // Two test punches before the first bell. A hand that is not noticed is read more generously from then on.
 // The first time also guard and slip, by doing; a hit costs nothing there.
 const lesson = n => { if (n > 3 || n > 1 && depo.ders) { me.warm = true; depo.ders = 1; keep(); return startRound(); } match.hand = n; match.tried = 0; foe.guardTo = 0; if (n > 1) return phase('warm', n > 2 ? 'Yana kay' : 'Gardını yükselt', n > 2 ? 'Yumruğu parlayınca başını çizgiden kaçır.' : 'Yumruklarını yüzüne çek, vuracak.'); phase('warm', `${n ? 'Sağ' : 'Sol'} yumruğunu at`, 'Rakibin yüzüne, kolunu sonuna kadar uzat.'); };
-function newMatch(rival = chosen) {
-  wear(rival); foe = freshFoe(rival); foe.slipChance = foe.slip; foe.slip = 0; if (!bag.on) { const g = strengthOf(rival); foe.max = foe.hp = Math.round(foe.max * g); foe.power *= g; foe.tempo /= g; foe.wind /= Math.sqrt(g); } Object.assign(match, { rival, round: 1, left: ROUND }); Object.assign(me, { hp: 100, air: 1, falls: 0, dealt: 0, taken: 0, clean: 0, thrown: 0, row: [], best: 0, bias: 0, rage: 0 }); Object.assign(match, { shown: new Set(), last: null }); scene = mate = null; warmed = -1; if (!RIVALS[me.fighter]) me.fighter = 0;   // without kisiler.js only the first two are there
-  blooms.length = meadow.length = 0; fx.gone = 0; facts(rival); write('derece', bag.on ? '' : SEVIYE[ZORLUK[rival]]); poster(bag.on ? 'TORBA' : foe.name); $('foeName').textContent = foe.name; $('after').hidden = $('save').hidden = true; $('other').hidden = false; $('live').classList.toggle('kam', mode === 'camera' && !bag.on); $('live').classList.toggle('drill', bag.on);
+function newMatch(rival = tower() ? YOL[kule.n] : chosen) {
+  const up = tower(), kept = up && kule.n ? { hp: min(100, me.hp + CARE), falls: me.falls, rage: me.rage } : {}, seen_ = up && kule.n ? [...match.shown].filter(q => q.startsWith('me')) : [];
+  wear(rival); foe = freshFoe(rival); foe.slipChance = foe.slip; foe.slip = 0; if (!bag.on) { const g = strengthOf(rival); foe.max = foe.hp = Math.round(foe.max * g); foe.power *= g; foe.tempo /= g; foe.wind /= Math.sqrt(g); } Object.assign(match, { rival, round: 1, left: ROUND }); Object.assign(me, { hp: 100, air: 1, falls: 0, dealt: 0, taken: 0, clean: 0, thrown: 0, row: [], best: 0, bias: 0, rage: 0, ...kept }); Object.assign(match, { shown: new Set(seen_), last: null }); if (up) foe.falls = 2; scene = mate = null; warmed = -1; if (!RIVALS[me.fighter]) me.fighter = 0;   // without kisiler.js only the first two are there
+  blooms.length = meadow.length = 0; fx.gone = 0; facts(rival); write('derece', bag.on ? '' : SEVIYE[ZORLUK[rival]]); poster(bag.on ? 'TORBA' : foe.name); $('foeName').textContent = foe.name; $('after').hidden = $('save').hidden = true; $('other').hidden = up; $('live').classList.toggle('kam', mode === 'camera' && !bag.on); $('live').classList.toggle('drill', bag.on || prova); $('live').classList.toggle('kule', up);
   if (mode === 'camera' && !me.warm) { neutral.ready = neutral.tries = 0; phase('gard', 'Gardını al'); } else startRound();
 }
 // The garden: up to three open flowers for a beaten rival, one bud for one who still beats you. The middle stays free.
@@ -1914,11 +1921,12 @@ function remember(won) {
   if (!had && all()) text = `Hepsini yendin, ${YOL.length} rakibin tamamı.`; keep(); showKept(); return text;
 }
 function showKept() {
+  write('kule-ac', depo.kule ? `Kule, rekorun ${depo.kule} / ${YOL.length}` : `Kule: ${YOL.length} rakip art arda`);
   document.querySelectorAll('.pick small').forEach(e => { const n = depo.yendi[e.dataset.r]; e.innerHTML = n ? `<i aria-hidden="true">${n}×</i><i class="oku">, ${n} kez yendin</i>` : ''; });
   document.querySelectorAll('.skor').forEach(e => e.innerHTML = `<b>${beaten()} / ${YOL.length}</b> <small>yenildi</small> <span aria-hidden="true">${YOL.map(r => `<i${depo.yendi[r] ? ` class="var" style="--r:${paint(r).mark}"` : ''}></i>`).join('')}</span>`);
-  const q = depo.rekor; $('kept').innerHTML = q.mac ? [[q.mac, 'kameralı maç'], [q.galip, 'galibiyet'], q.seri > 1 && [q.seri, 'en uzun seri'], q.ko && [q.ko + ' sn', 'en hızlı nakavt']].filter(Boolean).map(([n, what]) => `<span><b>${n}</b>${what}</span>`).join('') : `Kamerayla ilk dövüşte takip için ${TAKIP.LIGHT ? 19 : 110} MB iner. Görüntün cihazından çıkmaz.`; $('wipe').hidden = !q.mac && !depo.yendi.some(n => n) && !depo.tomurcuk.some(n => n); }
+  const q = depo.rekor; $('kept').innerHTML = q.mac ? [[q.mac, 'kameralı maç'], [q.galip, 'galibiyet'], q.seri > 1 && [q.seri, 'en uzun seri'], q.ko && [q.ko + ' sn', 'en hızlı nakavt']].filter(Boolean).map(([n, what]) => `<span><b>${n}</b>${what}</span>`).join('') : `Kamerayla ilk dövüşte takip için ${TAKIP.LIGHT ? 19 : 110} MB iner. Görüntün cihazından çıkmaz.`; $('wipe').hidden = !q.mac && !depo.kule && !depo.yendi.some(n => n) && !depo.tomurcuk.some(n => n); }
 { let sure = 0; $('wipe').onclick = e => { if (performance.now() - sure > 4000) { sure = performance.now(); e.target.textContent = 'Emin misin? Hepsi silinir.'; return setTimeout(() => e.target.textContent = 'Kayıtlarımı sil', 4000); } Object.assign(depo, fresh()); me.fighter = depo.ben; depo.not = 1; keep(); showKan(); showKept(); introFoe(); }; }
-function startRound() { phase('bell', `${match.round}. raunt`, foe.name); match.left = ROUND; Object.assign(foe, { wait: 1.6, act: null, combo: [], guardTo: 1 }); me.note = { hands: [0, 0], open: 0, tired: 0, d: 0, k: 0, a: 0, g: 0 }; }
+function startRound() { phase('bell', bout(), foe.name); match.left = ROUND; Object.assign(foe, { wait: 1.6, act: null, combo: [], guardTo: 1 }); me.note = { hands: [0, 0], open: 0, tired: 0, d: 0, k: 0, a: 0, g: 0 }; }
 const topple = how => Object.assign(foe, { act: null, combo: [], dizzy: 0, omen: 0, fallTo: 1, how, flung: !!scene, since: 0, down: false, glow: [0, 0] });
 // The punch that would put him down for good: he still stands, swaying, and the hall waits for yours. Any punch starts the finisher, none within BRINK seconds and he falls by himself.
 const BRINK = 2; function brink(way, kind, head) { foe.hp = 0; Object.assign(foe, { act: null, combo: [], glow: [0, 0], dizzy: 9, open: 0, guardTo: 0, stun: 0, omen: 0 }); match.last = { way, kind, head }; brake('hit', .28, .92); brake('slow', 1.6, .6); hush(1.6, 170); roar(.8, .3); phase('bitir', 'Bitir', mode === 'camera' ? 'Yumruk at' : touch.matches ? 'Dokun' : 'Tıkla'); }
@@ -1938,7 +1946,13 @@ function corner() {
   const n = me.note, sum = n.hands[0] + n.hands[1], much = n.hands[0] > n.hands[1] ? 0 : 1;
   return n.open >= 2 ? 'Gardın iniyor. Yumruklarını çenende tut.' : sum >= 10 && n.hands[much] >= .8 * sum ? `Hep ${much ? 'sağ' : 'sol'} elinle vuruyorsun. ${much ? 'Solunu' : 'Sağını'} da kat.` : n.k >= 2 ? 'Kroşe gelince eğil.' : n.a >= 2 ? 'Aparkat gelince geri çekil.' : n.g >= 2 ? 'Gövdene vuruyor. Dirseklerini indir.' : n.tired >= 3 ? 'Nefesin bitiyor. İki vur, bir dur.' : foe.style.tip;
 }
+function climbed(won, title) {
+  if (won !== false) kule.n++; const top = kule.n >= YOL.length, record = kule.n > depo.kule, over = won === false || top; if (record) { depo.kule = kule.n; keep(); showKept(); }
+  poster(top ? 'ZİRVE' : won === false ? foe.name : bout()); phase(won === false ? 'lost' : 'won', top ? 'Kule senin' : title, over ? [record ? `Yeni rekor: ${kule.n} rakip.` : `Rekorun ${depo.kule} rakip.`, won === false && corner()].filter(Boolean).join('\n') : `${YOL.length - kule.n} rakip kaldı. Canın ${Math.round(min(100, me.hp + CARE))}.`); match.won = !!won; roar(top ? 1 : won ? .8 : .4);
+  $('again').textContent = over ? 'Kuleye baştan başla' : `${bout()}: ${RIVALS[YOL[kule.n]].name}`; $('again').onclick = () => { if (over) kule.n = 0; newMatch(); }; match.show = 1.4;
+}
 function finish(won, title) {   // won: null is a draw
+  if (tower()) return climbed(won, title);
   const news = remember(won); if (won !== false) poster(won === null ? 'BERABERE' : foe.falls > 2 ? 'NAKAVT' : 'KAZANDIN'); phase(won === false ? 'lost' : 'won', title, [news, won === false && corner()].filter(Boolean).join('\n')); match.won = !!won; roar(won ? 1 : .4);
   const at = YOL.indexOf(match.rival), ahead = [...YOL.slice(at + 1), ...YOL.slice(0, at)], next = won ? ahead.find(r => !depo.yendi[r]) ?? ahead[0] : match.rival; $('again').textContent = won ? `Sıradaki: ${RIVALS[next].name}` : 'Tekrar dövüş'; $('again').onclick = () => newMatch(next); match.show = 1.4;
 }
@@ -1949,12 +1963,14 @@ $('other').onclick = () => {
 };
 function referee(dt) {
   const m = match, was = m.t; m.t += dt; const each = (every, from = 0) => m.t > from && Math.floor((m.t - from) / every) !== Math.floor((was - from) / every);
-  if (m.phase === 'gard') { write('small', ready(dt)); if (neutral.ready >= 1) bag.on ? startDrill() : lesson(0); }
+  if (m.phase === 'gard') { write('small', ready(dt)); if (neutral.ready >= 1) bag.on ? startDrill() : prova ? startProva() : lesson(0); }
   else if (m.phase === 'drill') drillOn(dt);
+  else if (m.phase === 'prova') provaOn(dt);
+  else if (prova && (m.phase === 'fight' || m.phase === 'foeDown')) provaEnd();
   else if (m.phase === 'warm' && m.hand > 1) { if (m.t > 10) { foe.act = null; lesson(m.hand + 1); } else if (!foe.act && m.t > 1.2 && m.t < 9) foe.act = { hand: 1, kind: 'd', t: 0, wind: m.hand > 2 ? 1 : .9, reach: 0, goal: null }; }
   else if (m.phase === 'warm') { m.tried = max(m.tried, seen.hands[m.hand]?.R || 0); if (m.t > 14) lesson(m.hand + 1); else if (each(3.5)) { if (m.tried > .3) me.gain[m.hand] = 1.25; m.tried = 0; $('small').textContent = 'Göremedim. Kolunu hızlıca, kameraya doğru uzat.'; } }
   else if (m.phase === 'bell') { if (was === 0) bell(1); if (m.t > 1.7) phase('fight'); }
-  else if (m.phase === 'fight') { if (nobody(dt)) return; threaten(dt); if (scene) return; if (m.left > 10 && m.left - dt <= 10) { knock(); pop('Son 10', 'saniye', 'tehlike'); } m.left -= dt; if (m.left <= 0) { bell(3); foe.act = null; foe.combo = []; if (m.round >= 3) { const d = me.dealt / foe.max - me.taken / 100; finish(abs(d) < .05 ? null : d > 0, abs(d) < .05 ? 'Berabere' : d > 0 ? 'Sayıyla kazandın' : 'Sayıyla kaybettin'); } else { m.round++; phase('rest', 'Köşene dön', mode === 'camera' && dim() && m.round === 2 ? 'Kameran yavaş, yüzüne ışık gelirse yumrukların daha iyi görünür.' : (m.round === 2 ? foe.style.tip : corner()) + (mode === 'camera' ? '\nHazırsan aynı elle iki kez vur.' : '')); } } }
+  else if (m.phase === 'fight') { if (nobody(dt)) return; threaten(dt); if (scene) return; if (m.left > 10 && m.left - dt <= 10) { knock(); pop('Son 10', 'saniye', 'tehlike'); } m.left -= dt; if (m.left <= 0) { bell(3); foe.act = null; foe.combo = []; if (m.round >= 3 || tower()) { const d = me.dealt / foe.max - me.taken / 100; finish(abs(d) < .05 ? null : d > 0, abs(d) < .05 ? 'Berabere' : d > 0 ? 'Sayıyla kazandın' : 'Sayıyla kaybettin'); } else { m.round++; phase('rest', 'Köşene dön', mode === 'camera' && dim() && m.round === 2 ? 'Kameran yavaş, yüzüne ışık gelirse yumrukların daha iyi görünür.' : (m.round === 2 ? foe.style.tip : corner()) + (mode === 'camera' ? '\nHazırsan aynı elle iki kez vur.' : '')); } } }
   else if (m.phase === 'rest') { foe.tz = -.9; me.hp = min(100, me.hp + 25 / REST_TIME() * dt); foe.hp = min(foe.max, foe.hp + 15 / REST_TIME() * dt); if (m.t > REST_TIME()) { foe.tz = 0; startRound(); } }
   else if (m.phase === 'bitir') { if (m.t > BRINK) { const { way, kind, head } = m.last; knockDown(way, kind, head); } }
   else if (m.phase === 'sahne') runScene(dt);
@@ -2007,16 +2023,31 @@ $('save').onclick = () => {   // per look: ms since the start, this arm and the 
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ kart: CARD, gecikme: Math.round(lag), hız: Math.round(rate), istenen_okunan: drill.done, bakış: drill.looks.map(v => +v.toFixed(4)) })], { type: 'application/json' })); a.download = 'antrenman.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
 };
 
+/* Practice of your own gesture: three times before the camera, then the special move itself. The rival only stands there. */
+const PROVA = 3; let provaN = 0;
+function startProva() { provaN = 0; me.rage = 1; foe.guardTo = 0; Object.assign(sign_, jestAt()); phase('prova', 'Hareketini yap', JEST[me.fighter].say); bell(1); }
+function provaOn(dt) {
+  if (nobody(dt)) return; const unseen_ = forJest().filter(h => !h).length;   // tell what is wrong, not only that nothing happens
+  match.gone = unseen_ ? (match.gone || 0) + dt : 0; say(provaN ? `${provaN} / ${PROVA}` : 'Hareketini yap', provaN && match.t < 1.2 ? 'Oldu.' : match.gone > .8 ? unseen_ > 1 ? 'Ellerini göremiyorum. Biraz geri çekil.' : 'Bir elini göremiyorum.' : JEST[me.fighter].say);
+}
+function provaDone() {   // false: the last one has only just been counted, so the gesture waits
+  if (match.t < 1.2) return false; match.t = 0; tick(++provaN); if (provaN >= PROVA) { me.rage = 0; play3('ozel'); } return true;
+}
+function provaEnd() {
+  $('sayi').innerHTML = ''; phase('score', 'Hareket sende', `${OZEL[me.fighter][0]}: öfken dolunca aynısını yap.`); $('again').textContent = 'Dövüşe geç'; $('again').onclick = () => { prova = false; me.warm = true; newMatch(); };
+  $('other').hidden = $('save').hidden = true; $('after').hidden = false; choice.open = performance.now(); $('again').focus({ preventScroll: true });
+}
+
 const write = (id, text) => { const e = $(id); if (e.textContent !== String(text)) e.textContent = text; };
 function hud() {
   if (mode === 'intro') return;
   const rage = clamp(me.rage || 0), full = rage >= 1 && !bag.on, live = $('live'), f = me.fighter, warn = match.phase === 'sahne' && scene?.by === 'foe' && !scene.landed; hud.full = full ? hud.full ?? clock : null;
   if (hud.who !== f + mode) { hud.who = f + mode; live.style.setProperty('--ben', life(paint(f).mark)); const e = $('ozel'), [pic, , text] = e.children; pic.innerHTML = drawn(f); text.textContent = mode === 'camera' ? JEST[f].say : touch.matches ? 'Dokun' : 'Özel hareket'; e.ariaLabel = `Özel hareket: ${OZEL[f][0]}. ${mode === 'mouse' && !touch.matches ? 'R tuşuna bas' : text.textContent}`; }
-  $('myRage').style.transform = `scaleX(${rage})`; $('myRage').parentNode.ariaValueNow = Math.round(rage * 100); live.classList.toggle('ofkeli', full && match.phase === 'fight'); live.classList.toggle('yalin', full && clock - hud.full > 4); write('haber', full ? `Öfken doldu. ${$('ozel').ariaLabel}` : '');
+  $('myRage').style.transform = `scaleX(${rage})`; $('myRage').parentNode.ariaValueNow = Math.round(rage * 100); live.classList.toggle('ofkeli', full && (match.phase === 'fight' || match.phase === 'prova')); live.classList.toggle('yalin', full && clock - hud.full > 4); write('haber', full && !prova ? `Öfken doldu. ${$('ozel').ariaLabel}` : '');
   $('wrath').hidden = bag.on || !special(match.rival) || match.shown.has('foeozel'); $('foeRage').style.transform = `scaleX(${clamp(foe.wrath || 0)})`; $('wrath').classList.toggle('az', foe.wrath >= 1); if (match.phase === 'sahne') write('big', warn ? 'Gardını kaldır' : ''); $('say').classList.toggle('gard', warn);
   const mine = clamp(me.hp / 100), left = clamp(foe.hp / foe.max); if (match.phase === 'fight' && !calm.matches) for (const [id, k, v] of [['ben', 'mine', mine], ['foe', 'left', left]]) if (hud[k] - v > .015) $(id).animate({ translate: ['0 0', '0 7px', '0 -4px', '0 2px', '0 0'] }, 190); hud.mine = mine; hud.left = left; $('myBar').style.transform = $('myLag').style.transform = `translateX(${(mine - 1) * 100}%)`; $('foeBar').style.transform = $('foeLag').style.transform = `translateX(${(1 - left) * 100}%)`; $('myAir').style.transform = `scaleX(${me.air})`; $('ben').classList.toggle('az', mine < .25); $('foe').classList.toggle('az', left < .25);
   for (const [id, n] of [['myFalls', me.falls], ['foeFalls', foe.falls]]) write(id, n ? `${n} / 3 düşüş` : ''); if (match.phase === 'gard' || match.phase === 'meDown') $('live').style.setProperty('--dolu', clamp(match.phase === 'gard' ? neutral.ready : match.ups / match.need)); $('clock').classList.toggle('son', match.phase === 'fight' && !bag.on && match.left <= 10);
-  const s = max(0, Math.ceil(match.phase === 'rest' ? REST_TIME() - match.t : match.left)); const round = bag.on ? 'Antrenman' : match.phase === 'rest' ? `${match.round}. raunda kalan` : `${match.round}. raunt`, time = String(bag.on ? match.phase !== 'drill' ? '' : !drill.todo.length && drill.calm < CALM ? Math.ceil(drill.calm) : `${foe.hp} / ${foe.max}` : `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`); if ($('round').textContent !== round) $('round').textContent = round; if ($('time').textContent !== time) $('time').textContent = time;
+  const s = max(0, Math.ceil(match.phase === 'rest' ? REST_TIME() - match.t : match.left)); const round = bag.on ? 'Antrenman' : match.phase === 'rest' ? `${match.round}. raunda kalan` : prova ? 'Hareket çalışması' : bout(), time = String(prova ? '' : bag.on ? match.phase !== 'drill' ? '' : !drill.todo.length && drill.calm < CALM ? Math.ceil(drill.calm) : `${foe.hp} / ${foe.max}` : `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`); if ($('round').textContent !== round) $('round').textContent = round; if ($('time').textContent !== time) $('time').textContent = time;
 }
 
 /* ---------- Camera and tracking ----------
@@ -2126,8 +2157,9 @@ const neutral = { ready: 0, tries: 0, head: [0, 0, .8], hands: [[-.1, -.13, .12]
 // Away from the desk: the same hand twice presses a button. One punch would do it by accident.
 const choice = { i: -1, at: 0, last: 0, open: 0 };
 function choose(i) {
+  if ($('other').hidden) i = 1;   // only one thing to choose, so either hand will do
   const now = performance.now(), quiet = now - choice.last > 1000, again = choice.i === i && now - choice.at < 2500; choice.last = now;
-  const rest = match.phase === 'rest' && match.t > 5, end = !$('after').hidden && ['won', 'lost'].includes(match.phase) && now - choice.open > 1500; for (const id of ['again', 'other']) $(id).classList.remove('lit');
+  const rest = match.phase === 'rest' && match.t > 5, end = !$('after').hidden && (prova && match.phase === 'score' || ['won', 'lost'].includes(match.phase)) && now - choice.open > 1500; for (const id of ['again', 'other']) $(id).classList.remove('lit');
   if (!rest && !end || !again && !quiet) return choice.i = -1;
   if (!again) { Object.assign(choice, { i, at: now }); return end && $(i ? 'again' : 'other').classList.add('lit'); }
   choice.i = -1; if (end) $(i ? 'again' : 'other').click(); else match.t = REST_TIME();
@@ -2176,7 +2208,7 @@ const forJest = () => seen.hands.map((h, i) => {
   return { x: p.x, y: p.y, out: !!p.up, far: seen.at - h.own < 300 ? h.reach - neutral.hands[i][2] : 0, open: h.bent.length > 2 && !!h.joints && seen.at - h.joints.at < 400 && middle(h.bent) < .45 }; });
 const sign_ = jestAt(); let signed = 0, made = -1e9;   // made: when the gesture was complete; it waits a moment for him to stand again
 function readJest(at) {
-  const dt = min(.2, (at - signed) / 1000); signed = at; if (me.rage < 1 || match.phase !== 'fight') return made = -1e9;
+  const dt = min(.2, (at - signed) / 1000); signed = at; if (me.rage < 1 || match.phase !== 'fight' && match.phase !== 'prova') return made = -1e9;
   if (jest(me.fighter, sign_, ...forJest(), dt)) made = at; if (at - made < 2500 && useSpecial()) made = -1e9;
   const { steps } = JEST[me.fighter]; $('ozel').style.setProperty('--jest', at - made < 2500 ? 1 : (sign_.k + min(1, sign_.held / (steps[sign_.k][1] || 1))) / steps.length);
 }
@@ -2293,9 +2325,9 @@ addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', ()
 
 function fail(text) { $('error').textContent = text; $('error').hidden = false; }
 const CAMERA_ERRORS = { NotAllowedError: 'Kamera izni kapalı. Adres çubuğundaki kamera simgesinden izin ver, sonra tekrar dene.', NotFoundError: 'Kamera bulunamadı. Bir kamera bağla veya kamerasız dene.', NotReadableError: 'Kamerayı başka bir uygulama kullanıyor. Onu kapatıp tekrar dene.' };
-let training = false, visit = 0;   // visit: counts the changes of screen
+const trainName = () => kendi ? 'Hareketi çalış' : 'Antrenman'; let training = false, visit = 0;   // visit: counts the changes of screen
 async function startCamera() {
-  startSound(); const mine = visit, gone = () => mine !== visit, label = t => { for (const [css, name] of [['.start', 'Kamerayla dövüş'], ['.train', 'Antrenman']]) document.querySelectorAll(css).forEach(b => { b.textContent = t && training === (css === '.train') ? t : name; b.disabled = !!t; }); }; $('error').hidden = true;
+  startSound(); const mine = visit, gone = () => mine !== visit, label = t => { for (const [css, name] of [['.start', 'Kamerayla dövüş'], ['.train', trainName()]]) document.querySelectorAll(css).forEach(b => { b.textContent = t && (training || prova) === (css === '.train') ? t : name; b.disabled = !!t; }); }; $('error').hidden = true;
   try {
     label('İzin bekleniyor'); if (!navigator.mediaDevices) throw Error('insecure');
     const video_ = TAKIP.LIGHT ? { width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 30 } } : { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 60, min: 24 } }, infrared = /infrared|kızılötesi|\bIR\b/i, open = (pick, form = video_) => navigator.mediaDevices.getUserMedia({ video: { ...form, ...pick } }).catch(e => { if (e.constraint !== 'frameRate' || form !== video_) throw e; return open(pick, { ...video_, frameRate: { ideal: 60 } }); });
@@ -2315,7 +2347,7 @@ function closeCamera() { stream?.getTracks().forEach(t => t.stop()); stream = nu
 function setMode(m) {
   visit++; scene = mate = null; if (m !== 'camera') closeCamera(); mode = m; bag.on = training && m === 'camera'; Object.assign(bag, { hot: 0, tilt: spring(15, 1.5) }); $('error').hidden = true; document.body.classList.toggle('live', m !== 'intro'); scrollTo(0, 0); $('intro').hidden = m !== 'intro'; $('live').hidden = m === 'intro'; $('cam').hidden = m !== 'camera'; $('keys').hidden = m !== 'mouse'; keys.clear();
   for (const h of me.hands) Object.assign(h, { act: null, at: null, pace: [0, 0, 0], spent: false, show: false, sees: false, live: 0 }); Object.assign(seen, { at: 0, sizes: [], head: null, hands: [] }); Object.assign(me, { want: [0, 0, 0], hp: 100, warm: false, gain: [1, 1], down: 0 }); say();
-  if (m === 'intro') { snd?.ctx.suspend(); match.phase = 'idle'; openPick(match.rival); } else { secim = kendi = false; newMatch(); }
+  if (m === 'intro') { snd?.ctx.suspend(); match.phase = 'idle'; openPick(kule.on ? chosen : match.rival); if (kule.on || prova) side(true); } else { secim = kendi = false; kule.n = 0; newMatch(); }
 }
 
 /* ---------- Opening page: scrolling plays a small fight ---------- */
@@ -2338,13 +2370,13 @@ const real = r => [['Uyarı', 'wind', 2, ' sn'], ['Vuruş arası', 'tempo', 2, '
 const kimi = () => kendi ? me.fighter : chosen;
 function facts(r) {
   $('kadro').classList.toggle('kendi', kendi); for (const [id, on, who] of [['sec-ben', kendi, me.fighter], ['sec-rakip', !kendi, chosen]]) { const e = $(id); e.ariaPressed = on; e.style.cssText = bare(who); e.lastElementChild.textContent = RIVALS[who].name; }
-  write('kadro-ad', kendi ? 'Dövüşçünü seç' : 'Rakibini seç'); write('pick-ad', kendi ? 'Dövüşçünü seç' : 'Rakibini seç, kolaydan zora'); document.querySelector('.gercek').innerHTML = kendi ? `<svg viewBox="0 0 64 64" aria-hidden="true">${drawn(r)}</svg><span>${JEST[r].say}</span>` : real(r);
+  $('sec-rakip').hidden = kule.on; { const t = document.querySelector('.train'); if (!t.disabled) t.textContent = trainName(); } write('kadro-ad', kendi && kule.on ? 'Kule: dövüşçünü seç' : kendi ? 'Dövüşçünü seç' : 'Rakibini seç'); write('pick-ad', kendi ? 'Dövüşçünü seç' : 'Rakibini seç, kolaydan zora'); document.querySelector('.gercek').innerHTML = kendi ? `<svg viewBox="0 0 64 64" aria-hidden="true">${drawn(r)}</svg><span>${JEST[r].say}</span>` : real(r);
   tint(r); document.querySelectorAll('.zorluk').forEach(e => e.innerHTML = `<b>${SEVIYE[ZORLUK[r]]}</b>${steps(r)}<small>${UYUM[adapts(r)]}</small>`);
   for (const box of document.querySelectorAll('.bilgi')) {
     for (const [css, text] of [['.ad', RIVALS[r].name], ['.tarz', STIL[r]], ['.gecmis', tally(r)], ['.huy span', STYLES[r].tip]]) box.querySelector(css).textContent = text; box.querySelector('.huy b').textContent = 'Huyu';
     box.querySelectorAll('.olcu p').forEach((p, k) => { const v = Math.round(100 * trait(r, TRAITS[k][1])), bar = p.children[0]; bar.ariaValueNow = v; p.style.setProperty('--v', v / 100); bar.firstChild.style.clipPath = `inset(0 ${100 - v}% 0 0)`; p.children[1].textContent = v; });
   }
-  if (kendi) { const q = s => document.querySelector('#kadro ' + s); q('.zorluk').innerHTML = `<b>${OZEL[r][0]}</b><small>${JEST[r].say}</small>`; q('.tarz').textContent = 'Senin dövüşçün'; q('.gecmis').textContent = ''; q('.huy b').textContent = 'Özel hareketi'; q('.huy span').textContent = OZEL[r][1] + ' Seçimin gücünü değiştirmez.'; }
+  if (kendi) { const q = s => document.querySelector('#kadro ' + s); q('.zorluk').innerHTML = `<b>${OZEL[r][0]}</b><small>${JEST[r].say}</small>`; q('.tarz').textContent = 'Senin dövüşçün'; q('.gecmis').textContent = ''; q('.huy b').textContent = kule.on ? 'Kule' : 'Özel hareketi'; q('.huy span').textContent = kule.on ? `${YOL.length} rakip art arda. Düşen gider, canın sonraki kata taşınır.` : OZEL[r][1] + ' Seçimin gücünü değiştirmez.'; }
 }
 let scroll = 0, demoAt = 0, demoN = 0, stage = -1;
 const introFoe = () => { const who = secim ? kimi() : CHAMPION; wear(who); foe = freshFoe(who);   // the menu shows the champion on his belt
@@ -2357,7 +2389,7 @@ function side(own) { kendi = own; radio(kimi()).checked = true; introFoe(); cent
 $('sec-ben').onclick = () => side(true); $('sec-rakip').onclick = () => side(false);
 function pickRival(r) { if (kendi) { me.fighter = depo.ben = r; keep(); } else chosen = r; introFoe(); centre(); const face = YUZ[CIZGI[r].layout]; if (!calm.matches && face) document.querySelector('.kart').animate(GIRIS[face[2]], { duration: 320, easing: 'cubic-bezier(.1,.8,.2,1)' }); else if (!calm.matches) for (const e of document.querySelectorAll('#kadro .ad, #kadro .zorluk')) e.animate([{ clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% -5% -20% -5%)' }], { duration: 160, easing: 'cubic-bezier(.2,.9,.1,1)' }); }
 const stepPick = d => radio(YOL[(YOL.indexOf(kimi()) + d + YOL.length) % YOL.length]).click();
-$('sec-ac').onclick = () => openPick(); $('geri').onclick = closePick;
+$('sec-ac').onclick = () => { kule.on = false; openPick(); }; $('kule-ac').onclick = () => { kule.on = true; openPick(); side(true); }; $('geri').onclick = closePick;
 addEventListener('keydown', e => { if (!secim) return; const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.code]; if (d && e.target.name !== 'rival') { e.preventDefault(); stepPick(d); } else if (e.code === 'Enter' && e.target.tagName !== 'BUTTON') document.querySelector('.start').click(); });   // on the names themselves the arrows work anyway
 { let at = null; $('kadro').addEventListener('pointerdown', e => at = e.pointerType === 'mouse' || e.target.closest('.sira, button') ? null : e); $('kadro').addEventListener('pointerup', e => { if (!at) return; const dx = e.clientX - at.clientX, dy = e.clientY - at.clientY; at = null; if (abs(dx) > 40 && abs(dx) > abs(dy)) stepPick(dx < 0 ? 1 : -1); }); }
 const layers = [...document.querySelectorAll('[data-depth]')].map(el => ({ el, depth: +el.dataset.depth, scene: el.closest('.scene') }));
@@ -2857,10 +2889,10 @@ document.addEventListener('visibilitychange', () => { if (snd) document.hidden |
 // Blood in the finishers: one switch in three places, kept with your progress.
 const showKan = () => document.querySelectorAll('.kan').forEach(e => e.textContent = depo.kan ? 'Kan açık' : 'Kan kapalı');
 document.querySelectorAll('.kan').forEach(e => e.onclick = v => { depo.kan = !depo.kan; keep(); showKan(); if (v.detail) e.blur(); }); showKan();
-const told = () => { if ($('ilk').hidden) return; $('ilk').hidden = true; depo.not = 1; keep(); }; $('ilk').hidden = testing || !!depo.not; $('ilk-tamam').onclick = () => { told(); $('sec-ac').focus({ preventScroll: true }); }; $('sec-ac').addEventListener('click', told);
+const told = () => { if ($('ilk').hidden) return; $('ilk').hidden = true; depo.not = 1; keep(); }; $('ilk').hidden = testing || !!depo.not; $('ilk-tamam').onclick = () => { told(); $('sec-ac').focus({ preventScroll: true }); }; $('sec-ac').addEventListener('click', told); $('kule-ac').addEventListener('click', told);
 $('sound').onclick = e => { muted = !muted; snd?.out.gain.setTargetAtTime(muted ? 0 : .8, snd.ctx.currentTime, .03); e.target.textContent = muted ? 'Sesi aç' : 'Sesi kapat'; if (e.detail) e.target.blur(); };   // clicked, not chosen with a key: Space stays the guard
-for (const b of document.querySelectorAll('.start, .train')) b.onclick = () => { training = b.classList.contains('train'); startCamera(); };
-for (const b of document.querySelectorAll('.mouse')) b.onclick = () => { startSound(); setMode('mouse'); };
+for (const b of document.querySelectorAll('.start, .train')) b.onclick = () => { const t = b.classList.contains('train'); training = t && !kendi; prova = t && kendi; startCamera(); };
+for (const b of document.querySelectorAll('.mouse')) b.onclick = () => { prova = false; startSound(); setMode('mouse'); };
 $('stop').onclick = () => setMode('intro'); addEventListener('keydown', e => { if (e.code === 'Escape') mode !== 'intro' ? setMode('intro') : secim && closePick(); });
 
 /* ---------- Loop ---------- */
